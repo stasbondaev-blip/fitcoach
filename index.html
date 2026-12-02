@@ -25,6 +25,7 @@ h1{font-size:32px;font-weight:700;letter-spacing:-.03em;margin:26px 20px 6px}
 .btn.small{padding:8px 12px;font-size:12px;border-radius:10px;width:auto;margin-top:6px;margin-right:6px;display:inline-block}
 .btn.water{background:#00c7ff;color:#000;font-weight:700}
 .btn.locked{background:rgba(255,255,255,.1);color:#86868b;cursor:not-allowed}
+.btn.delivery{background:#30d158;color:#000;font-weight:700}
 .ex{border-bottom:1px solid rgba(255,255,255,.07);padding:18px 0}.ex:last-child{border-bottom:none}
 .ex-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
 .ex-name{font-size:19px;font-weight:600}.ex-tag{font-size:11px;color:#e10600;font-weight:700;letter-spacing:.08em}
@@ -102,8 +103,8 @@ h1{font-size:32px;font-weight:700;letter-spacing:-.03em;margin:26px 20px 6px}
 .program-stats .dot{width:6px;height:6px;border-radius:50%;background:#e10600}
 .trainer-card{background:rgba(28,28,30,0.85);backdrop-filter:blur(12px);border-radius:20px;padding:22px;margin-bottom:14px;border:1px solid rgba(255,255,255,.1);position:relative;overflow:hidden}
 .trainer-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px}
-.trainer-card.ai::before{background:linear-gradient(90deg,#00c7ff,#30d158)}
-.trainer-card.human::before{background:linear-gradient(90deg,#e10600,#ff6b00)}
+.trainer-card.standard::before{background:linear-gradient(90deg,#00c7ff,#30d158)}
+.trainer-card.personal::before{background:linear-gradient(90deg,#e10600,#ff6b00)}
 .trainer-icon{font-size:40px;margin-bottom:10px}
 .trainer-name{font-size:20px;font-weight:700;margin-bottom:4px}
 .trainer-price{font-size:14px;color:#e10600;font-weight:600;margin-bottom:14px}
@@ -111,7 +112,7 @@ h1{font-size:32px;font-weight:700;letter-spacing:-.03em;margin:26px 20px 6px}
 .trainer-features{list-style:none;padding:0}
 .trainer-features li{font-size:13px;color:#f5f5f7;padding:6px 0 6px 24px;position:relative}
 .trainer-features li::before{content:"✓";position:absolute;left:0;color:#30d158;font-weight:700}
-.trainer-card.ai .trainer-features li::before{color:#00c7ff}
+.trainer-card.standard .trainer-features li::before{color:#00c7ff}
 .trainer-badge{position:absolute;top:16px;right:16px;background:#30d158;color:#000;padding:4px 10px;border-radius:10px;font-size:11px;font-weight:700}
 .macro-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
 .macro-card{background:rgba(0,0,0,0.5);border-radius:14px;padding:14px;text-align:center;border:1px solid rgba(255,255,255,.08)}
@@ -167,6 +168,32 @@ h1{font-size:32px;font-weight:700;letter-spacing:-.03em;margin:26px 20px 6px}
 #breathSvg{width:100%;max-width:320px;display:block;margin:10px auto}
 #breathLabel{text-align:center;font-size:22px;font-weight:700;letter-spacing:-.02em;margin-top:6px}
 #breathCount{text-align:center;font-size:14px;color:#86868b;font-variant-numeric:tabular-nums}
+.iso-card{background:linear-gradient(135deg,rgba(0,199,255,0.12),rgba(48,209,88,0.08));border:1px solid rgba(0,199,255,0.3);border-radius:18px;padding:18px;margin-bottom:14px}
+.iso-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.iso-icon{font-size:32px}
+.iso-title{font-size:18px;font-weight:700;color:#00c7ff}
+.iso-subtitle{font-size:12px;color:#86868b}
+.iso-recipe{background:rgba(0,0,0,0.4);border-radius:12px;padding:14px;margin-bottom:10px}
+.iso-recipe-name{font-size:15px;font-weight:600;color:#f5f5f7;margin-bottom:8px}
+.iso-ingredients{font-size:13px;color:#86868b;line-height:1.6}
+.iso-ingredients strong{color:#f5f5f7}
+.iso-timing{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.iso-time{background:rgba(0,0,0,0.4);border-radius:10px;padding:10px;text-align:center}
+.iso-time .t-label{font-size:10px;color:#86868b;text-transform:uppercase;letter-spacing:.06em}
+.iso-time .t-value{font-size:14px;font-weight:700;color:#00c7ff;margin-top:4px}
+.home-program-card{background:rgba(28,28,30,0.85);backdrop-filter:blur(12px);border-radius:18px;padding:22px;margin-bottom:14px;border:1px solid rgba(255,255,255,.1);cursor:pointer}
+.home-program-card:active{transform:scale(0.98)}
+.home-program-card.selected{border-color:#30d158;background:rgba(48,209,88,0.1)}
+.home-program-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.home-program-name{font-size:18px;font-weight:700}
+.home-program-diff{font-size:11px;padding:4px 10px;border-radius:10px;font-weight:600}
+.diff-easy{background:rgba(48,209,88,0.2);color:#30d158}
+.diff-medium{background:rgba(255,204,0,0.2);color:#ffcc00}
+.diff-hard{background:rgba(255,59,48,0.2);color:#ff3b30}
+.home-program-desc{font-size:14px;color:#86868b;margin-bottom:12px;line-height:1.4}
+.home-program-stats{display:flex;gap:16px;font-size:12px;color:#86868b}
+.home-program-stats span{display:flex;align-items:center;gap:4px}
+.home-program-stats .dot{width:6px;height:6px;border-radius:50%;background:#30d158}
 </style>
 </head>
 <body>
@@ -215,6 +242,23 @@ h1{font-size:32px;font-weight:700;letter-spacing:-.03em;margin:26px 20px 6px}
   <div id="motivation" class="section hidden"><div class="card" style="text-align:center;padding:34px 22px"><h2 style="margin-bottom:20px">Финиш прямой</h2><div class="quote" id="quoteText"></div><div class="quote-author" id="quoteAuthor"></div><button class="btn" style="margin-top:26px" onclick="sendResult()">Отправить результат</button></div></div>
 </div>
 
+<div id="tab-home" class="tab">
+  <h1>Дома</h1><p class="subtitle">Тренировки без инвентаря</p>
+  <div class="section">
+    <div class="card" style="margin-bottom:14px">
+      <h2>Программы для дома</h2>
+      <p style="font-size:14px;color:#86868b;margin-bottom:14px">Только вес тела. Никаких тренажёров.</p>
+      <div id="homeProgramList"></div>
+    </div>
+    <button class="btn green" onclick="startHomeProgram()" id="homeStartBtn" disabled>Начать тренировку дома</button>
+  </div>
+  <div id="homeProgram" class="section hidden">
+    <button class="btn ghost" onclick="backToHomePrograms()" style="margin-bottom:14px">← Назад к программам</button>
+    <div class="card"><div id="homeExList"></div></div>
+    <button class="btn green" onclick="finishHome()">Завершить тренировку</button>
+  </div>
+</div>
+
 <div id="tab-breath" class="tab">
   <h1>Дыхание</h1><p class="subtitle">Выбери методику</p>
   <div class="section"><div class="card" style="text-align:center">
@@ -255,6 +299,7 @@ h1{font-size:32px;font-weight:700;letter-spacing:-.03em;margin:26px 20px 6px}
       </div>
     </div>
   </div>
+  <div id="isoSection" class="section hidden"></div>
   <div class="section">
     <div class="week-days" id="weekDays"></div>
   </div>
@@ -267,17 +312,36 @@ h1{font-size:32px;font-weight:700;letter-spacing:-.03em;margin:26px 20px 6px}
 <div id="tab-trainers" class="tab">
   <h1>Тренеры</h1><p class="subtitle">Выбери свой уровень поддержки</p>
   <div class="section">
-    <div class="trainer-card ai" id="aiTrainerCard">
-      <div class="trainer-icon">🤖</div><div class="trainer-name">ИИ-тренер</div><div class="trainer-price">299 ₽ / месяц</div>
-      <div class="trainer-desc">Персональный ИИ-наставник, который анализирует каждую тренировку и адаптирует программу.</div>
-      <ul class="trainer-features"><li>Персональная программа под цель</li><li>Автоматическая прогрессия нагрузки</li><li>Анализирует историю и прогресс</li><li>Рекомендации по дням</li><li>План питания под цели</li></ul>
-      <button class="btn premium" id="aiSubscribeBtn" onclick="subscribeTrainer('ai')">Оформить подписку</button>
+    <div class="trainer-card standard" id="standardTrainerCard">
+      <div class="trainer-icon">📋</div>
+      <div class="trainer-name">Стандартные программы</div>
+      <div class="trainer-price">200 ₽ / месяц</div>
+      <div class="trainer-desc">Проверенные программы тренировок для любого уровня подготовки. Чёткая структура, понятная прогрессия, результат без переплат.</div>
+      <ul class="trainer-features">
+        <li>3 готовые программы под разный уровень</li>
+        <li>Программы для дома и зала</li>
+        <li>Пошаговые инструкции к каждому упражнению</li>
+        <li>Автоматическое увеличение нагрузки</li>
+        <li>Доступ к базе из 20+ упражнений</li>
+        <li>История и статистика тренировок</li>
+      </ul>
+      <button class="btn premium" id="standardSubscribeBtn" onclick="subscribeTrainer('standard')">Оформить подписку</button>
     </div>
-    <div class="trainer-card human" id="humanTrainerCard">
-      <div class="trainer-icon">👨‍🏫</div><div class="trainer-name">Живой тренер</div><div class="trainer-price">4 990 ₽ / месяц</div>
-      <div class="trainer-desc">Сертифицированный тренер с опытом 5+ лет. Живое общение и контроль техники.</div>
-      <ul class="trainer-features"><li>Видеозвонки 2 раза в неделю</li><li>Проверка техники по видео</li><li>Индивидуальная программа</li><li>Работа с травмами</li><li>Мотивация и контроль</li></ul>
-      <button class="btn premium" id="humanSubscribeBtn" onclick="subscribeTrainer('human')">Оформить подписку</button>
+    <div class="trainer-card personal" id="personalTrainerCard">
+      <div class="trainer-icon">👨‍🏫</div>
+      <div class="trainer-name">Персональный тренер</div>
+      <div class="trainer-price">2 000 ₽ / месяц</div>
+      <div class="trainer-desc">Опытные тренеры со стажем 5+ лет. Составят программу лично под твои цели, physique, ограничения и график. Живое общение и полная ответственность за твой результат.</div>
+      <ul class="trainer-features">
+        <li>Индивидуальная программа под твои цели</li>
+        <li>Корректировка нагрузки каждую неделю</li>
+        <li>Проверка техники по видео в чате</li>
+        <li>Видеозвонки 2 раза в неделю по 30 минут</li>
+        <li>Работа с травмами и ограничениями</li>
+        <li>Персональный план питания</li>
+        <li>Мотивация и контроль дисциплины</li>
+      </ul>
+      <button class="btn premium" id="personalSubscribeBtn" onclick="subscribeTrainer('personal')">Оформить подписку</button>
     </div>
   </div>
 </div>
@@ -294,6 +358,7 @@ h1{font-size:32px;font-weight:700;letter-spacing:-.03em;margin:26px 20px 6px}
 
 <div class="nav">
   <button class="nav-btn active" onclick="switchTab('workout',this)"><span class="nav-icon">◉</span><span>Тренировка</span></button>
+  <button class="nav-btn" onclick="switchTab('home',this)"><span class="nav-icon">🏠</span><span>Дома</span></button>
   <button class="nav-btn" onclick="switchTab('breath',this)"><span class="nav-icon">○</span><span>Дыхание</span></button>
   <button class="nav-btn" onclick="switchTab('nutrition',this)"><span class="nav-icon">🍎</span><span>Питание</span></button>
   <button class="nav-btn" onclick="switchTab('trainers',this)"><span class="nav-icon">👤</span><span>Тренеры</span></button>
@@ -315,31 +380,32 @@ function switchTab(id,b){
   if(id==='nutrition')drawNutrition();
   if(id==='trainers')updateTrainerUI();
   if(id==='breath')initBreath();
+  if(id==='home')renderHomePrograms();
 }
 
 const IMG='https://exercise-dataset.com/images/flat/';
 const allExercises=[
-  {id:'sq',name:'Приседания',cat:'НОГИ',tag:'СИЛА',sets:3,reps:15,weight:0,slug:'bodyweight-squat',t:'sp',met:6.0},
-  {id:'gq',name:'Гоблет-присед',cat:'НОГИ',tag:'СИЛА',sets:3,reps:12,weight:8,slug:'goblet-squat',t:'sp',met:6.0},
-  {id:'lu',name:'Выпады',cat:'НОГИ',tag:'СИЛА',sets:3,reps:12,weight:0,slug:'walking-lunge',t:'sp',met:5.0},
-  {id:'pu',name:'Отжимания',cat:'ГРУДЬ',tag:'СИЛА',sets:3,reps:12,weight:0,slug:'push-up',t:'sp',met:8.0},
-  {id:'bp',name:'Жим штанги лёжа',cat:'ГРУДЬ',tag:'СИЛА',sets:4,reps:8,weight:40,slug:'bench-press',t:'sp',met:6.0},
-  {id:'br',name:'Тяга штанги в наклоне',cat:'СПИНА',tag:'СИЛА',sets:3,reps:10,weight:30,slug:'barbell-row',t:'sp',met:6.0},
-  {id:'pr',name:'Подтягивания',cat:'СПИНА',tag:'СИЛА',sets:3,reps:8,weight:0,slug:'assisted-pull-ups',t:'sp',met:8.0},
-  {id:'cr',name:'Скручивания',cat:'КОР',tag:'КОР',sets:3,reps:20,weight:0,slug:'crunches',t:'sp',met:3.5},
-  {id:'bc',name:'Велосипед (пресс)',cat:'КОР',tag:'КОР',sets:3,reps:20,weight:0,slug:'bicycle-crunch',t:'sp',met:5.0},
-  {id:'cc',name:'Скручивания в кроссовере',cat:'КОР',tag:'КОР',sets:3,reps:15,weight:0,slug:'cable-crunch',t:'sp',met:5.0},
-  {id:'pl',name:'Планка',cat:'КОР',tag:'КОР',sets:3,reps:45,weight:0,slug:'plank',t:'m',met:4.0},
-  {id:'aw',name:'Ролик для пресса',cat:'КОР',tag:'КОР',sets:3,reps:10,weight:0,slug:'ab-wheel-rollout',t:'m',met:5.0},
-  {id:'sh',name:'Жим Арнольда',cat:'ПЛЕЧИ',tag:'СИЛА',sets:3,reps:10,weight:6,slug:'arnold-press',t:'m',met:6.0},
-  {id:'jj',name:'Джампинг Джек',cat:'КАРДИО',tag:'КАРДИО',sets:3,reps:30,weight:0,slug:'jumping-jacks',t:'sp',unit:'сек',met:8.0},
-  {id:'mc',name:'Скалолаз',cat:'КАРДИО',tag:'КАРДИО',sets:3,reps:30,weight:0,slug:'mountain-climbers',t:'sp',unit:'сек',met:8.0},
-  {id:'bcr',name:'Медвежий ход',cat:'КАРДИО',tag:'КАРДИО',sets:3,reps:30,weight:0,slug:'bear-crawl',t:'m',unit:'сек',met:8.0},
-  {id:'brop',name:'Канаты',cat:'КАРДИО',tag:'КАРДИО',sets:3,reps:30,weight:0,slug:'battle-rope-double-slam',t:'m',unit:'сек',met:8.0},
-  {id:'run',name:'Бег',cat:'КАРДИО',tag:'КАРДИО',sets:1,reps:20,weight:0,slug:'running',t:'m',unit:'мин',met:8.0},
-  {id:'tm',name:'Беговая дорожка',cat:'КАРДИО',tag:'КАРДИО',sets:1,reps:20,weight:0,slug:'treadmill-running',t:'m',unit:'мин',met:8.0},
-  {id:'el',name:'Эллипсоид',cat:'КАРДИО',tag:'КАРДИО',sets:1,reps:20,weight:0,slug:'elliptical-trainer',t:'m',unit:'мин',met:8.0},
-  {id:'ab',name:'Велотренажёр',cat:'КАРДИО',tag:'КАРДИО',sets:1,reps:15,weight:0,slug:'air-bike',t:'m',unit:'мин',met:8.0}
+  {id:'sq',name:'Приседания',cat:'НОГИ',tag:'СИЛА',sets:3,reps:15,weight:0,slug:'bodyweight-squat',t:'sp',met:6.0,bodyweight:true},
+  {id:'gq',name:'Гоблет-присед',cat:'НОГИ',tag:'СИЛА',sets:3,reps:12,weight:8,slug:'goblet-squat',t:'sp',met:6.0,bodyweight:false},
+  {id:'lu',name:'Выпады',cat:'НОГИ',tag:'СИЛА',sets:3,reps:12,weight:0,slug:'walking-lunge',t:'sp',met:5.0,bodyweight:true},
+  {id:'pu',name:'Отжимания',cat:'ГРУДЬ',tag:'СИЛА',sets:3,reps:12,weight:0,slug:'push-up',t:'sp',met:8.0,bodyweight:true},
+  {id:'bp',name:'Жим штанги лёжа',cat:'ГРУДЬ',tag:'СИЛА',sets:4,reps:8,weight:40,slug:'bench-press',t:'sp',met:6.0,bodyweight:false},
+  {id:'br',name:'Тяга штанги в наклоне',cat:'СПИНА',tag:'СИЛА',sets:3,reps:10,weight:30,slug:'barbell-row',t:'sp',met:6.0,bodyweight:false},
+  {id:'pr',name:'Подтягивания',cat:'СПИНА',tag:'СИЛА',sets:3,reps:8,weight:0,slug:'assisted-pull-ups',t:'sp',met:8.0,bodyweight:false},
+  {id:'cr',name:'Скручивания',cat:'КОР',tag:'КОР',sets:3,reps:20,weight:0,slug:'crunches',t:'sp',met:3.5,bodyweight:true},
+  {id:'bc',name:'Велосипед (пресс)',cat:'КОР',tag:'КОР',sets:3,reps:20,weight:0,slug:'bicycle-crunch',t:'sp',met:5.0,bodyweight:true},
+  {id:'cc',name:'Скручивания в кроссовере',cat:'КОР',tag:'КОР',sets:3,reps:15,weight:0,slug:'cable-crunch',t:'sp',met:5.0,bodyweight:false},
+  {id:'pl',name:'Планка',cat:'КОР',tag:'КОР',sets:3,reps:45,weight:0,slug:'plank',t:'m',met:4.0,bodyweight:true},
+  {id:'aw',name:'Ролик для пресса',cat:'КОР',tag:'КОР',sets:3,reps:10,weight:0,slug:'ab-wheel-rollout',t:'m',met:5.0,bodyweight:false},
+  {id:'sh',name:'Жим Арнольда',cat:'ПЛЕЧИ',tag:'СИЛА',sets:3,reps:10,weight:6,slug:'arnold-press',t:'m',met:6.0,bodyweight:false},
+  {id:'jj',name:'Джампинг Джек',cat:'КАРДИО',tag:'КАРДИО',sets:3,reps:30,weight:0,slug:'jumping-jacks',t:'sp',unit:'сек',met:8.0,bodyweight:true},
+  {id:'mc',name:'Скалолаз',cat:'КАРДИО',tag:'КАРДИО',sets:3,reps:30,weight:0,slug:'mountain-climbers',t:'sp',unit:'сек',met:8.0,bodyweight:true},
+  {id:'bcr',name:'Медвежий ход',cat:'КАРДИО',tag:'КАРДИО',sets:3,reps:30,weight:0,slug:'bear-crawl',t:'m',unit:'сек',met:8.0,bodyweight:true},
+  {id:'brop',name:'Канаты',cat:'КАРДИО',tag:'КАРДИО',sets:3,reps:30,weight:0,slug:'battle-rope-double-slam',t:'m',unit:'сек',met:8.0,bodyweight:false},
+  {id:'run',name:'Бег',cat:'КАРДИО',tag:'КАРДИО',sets:1,reps:20,weight:0,slug:'running',t:'m',unit:'мин',met:8.0,bodyweight:true},
+  {id:'tm',name:'Беговая дорожка',cat:'КАРДИО',tag:'КАРДИО',sets:1,reps:20,weight:0,slug:'treadmill-running',t:'m',unit:'мин',met:8.0,bodyweight:false},
+  {id:'el',name:'Эллипсоид',cat:'КАРДИО',tag:'КАРДИО',sets:1,reps:20,weight:0,slug:'elliptical-trainer',t:'m',unit:'мин',met:8.0,bodyweight:false},
+  {id:'ab',name:'Велотренажёр',cat:'КАРДИО',tag:'КАРДИО',sets:1,reps:15,weight:0,slug:'air-bike',t:'m',unit:'мин',met:8.0,bodyweight:false}
 ];
 
 const programs=[
@@ -348,35 +414,49 @@ const programs=[
   {id:'cardio',name:'Жиросжигание',icon:'🔥',desc:'Кардио + кор. 30 минут высокого темпа.',duration:'30 мин',exercises:['jj','mc','bcr','cr','pl'],sets:3,difficulty:'Средний'}
 ];
 
+const homePrograms=[
+  {id:'morning',name:'Утренняя зарядка',icon:'🌅',desc:'Лёгкая разминка для бодрого начала дня. Разгоняет кровь, будит мышцы.',duration:'10 мин',exercises:['jj','sq','pu','pl'],sets:2,difficulty:'Лёгкая',diffClass:'diff-easy'},
+  {id:'home-strength',name:'Силовая дома',icon:'💪',desc:'Проработка всех групп мышц без инвентаря. Средний уровень.',duration:'25 мин',exercises:['sq','lu','pu','bc','pl','mc'],sets:3,difficulty:'Средняя',diffClass:'diff-medium'},
+  {id:'hiit',name:'HIIT дома',icon:'🔥',desc:'Высокоинтенсивная интервальная тренировка. Максимум калорий за минимум времени.',duration:'15 мин',exercises:['jj','mc','bcr','sq','pu','cr'],sets:4,difficulty:'Высокая',diffClass:'diff-hard'}
+];
+
 let selectedProgram=null;
 let currentProgramExercises=[];
+let selectedHomeProgram=null;
+let currentHomeExercises=[];
 
 const recipes={
   breakfast:[
-    {name:'Овсянка с бананом и мёдом',kcal:320,protein:10,fat:6,carbs:58,steps:['Залей овсянку горячим молоком, перемешай','Нарежь банан кружочками','Выложи банан сверху, полей мёдом'],ingredients:[{name:'Овсяные хлопья',amount:60,unit:'г',category:'Крупы',search:'овсяные хлопья'},{name:'Молоко 2.5%',amount:150,unit:'мл',category:'Молочные',search:'молоко 2.5'},{name:'Банан',amount:100,unit:'г',category:'Фрукты',search:'банан'},{name:'Мёд',amount:15,unit:'г',category:'Сладкое',search:'мёд'}]},
-    {name:'Яичница с тостом и авокадо',kcal:380,protein:22,fat:24,carbs:18,steps:['Разогрей сковороду с маслом','Разбей яйца, жарь 3-4 минуты','Поджарь хлеб, выложи нарезанное авокадо'],ingredients:[{name:'Яйца куриные',amount:2,unit:'шт',category:'Яйца',search:'яйца куриные С1'},{name:'Хлеб цельнозерновой',amount:60,unit:'г',category:'Хлеб',search:'хлеб цельнозерновой'},{name:'Авокадо',amount:50,unit:'г',category:'Овощи',search:'авокадо'},{name:'Масло оливковое',amount:5,unit:'мл',category:'Масла',search:'масло оливковое'}]},
-    {name:'Творог с ягодами и орехами',kcal:290,protein:28,fat:12,carbs:18,steps:['Выложи творог в миску','Добавь ягоды сверху','Посыпь измельчённым миндалём'],ingredients:[{name:'Творог 5%',amount:180,unit:'г',category:'Молочные',search:'творог 5%'},{name:'Ягоды',amount:80,unit:'г',category:'Ягоды',search:'ягоды замороженные'},{name:'Миндаль',amount:20,unit:'г',category:'Орехи',search:'миндаль'}]},
-    {name:'Гречка с молоком и яблоком',kcal:340,protein:12,fat:5,carbs:62,steps:['Отвари гречку 15 минут','Залей горячим молоком','Нарежь яблоко, добавь сверху'],ingredients:[{name:'Гречка',amount:70,unit:'г',category:'Крупы',search:'гречка'},{name:'Молоко 2.5%',amount:150,unit:'мл',category:'Молочные',search:'молоко 2.5'},{name:'Яблоко',amount:150,unit:'г',category:'Фрукты',search:'яблоко'}]}
+    {name:'Овсянка с бананом и мёдом',kcal:320,protein:10,fat:6,carbs:58,steps:['Залей овсянку горячим молоком, перемешай','Нарежь банан кружочками','Выложи банан сверху, полей мёдом'],ingredients:[{name:'Овсяные хлопья',amount:60,unit:'г',category:'Крупы',search:'овсяные хлопья'},{name:'Молоко 2.5%',amount:150,unit:'мл',category:'Молочные',search:'молоко'},{name:'Банан',amount:100,unit:'г',category:'Фрукты',search:'банан'},{name:'Мёд',amount:15,unit:'г',category:'Сладкое',search:'мёд'}]},
+    {name:'Яичница с тостом и авокадо',kcal:380,protein:22,fat:24,carbs:18,steps:['Разогрей сковороду с маслом','Разбей яйца, жарь 3-4 минуты','Поджарь хлеб, выложи нарезанное авокадо'],ingredients:[{name:'Яйца куриные',amount:2,unit:'шт',category:'Яйца',search:'яйца'},{name:'Хлеб цельнозерновой',amount:60,unit:'г',category:'Хлеб',search:'хлеб'},{name:'Авокадо',amount:50,unit:'г',category:'Овощи',search:'авокадо'},{name:'Масло оливковое',amount:5,unit:'мл',category:'Масла',search:'масло оливковое'}]},
+    {name:'Творог с ягодами и орехами',kcal:290,protein:28,fat:12,carbs:18,steps:['Выложи творог в миску','Добавь ягоды сверху','Посыпь измельчённым миндалём'],ingredients:[{name:'Творог 5%',amount:180,unit:'г',category:'Молочные',search:'творог'},{name:'Ягоды',amount:80,unit:'г',category:'Ягоды',search:'ягоды'},{name:'Миндаль',amount:20,unit:'г',category:'Орехи',search:'миндаль'}]},
+    {name:'Гречка с молоком и яблоком',kcal:340,protein:12,fat:5,carbs:62,steps:['Отвари гречку 15 минут','Залей горячим молоком','Нарежь яблоко, добавь сверху'],ingredients:[{name:'Гречка',amount:70,unit:'г',category:'Крупы',search:'гречка'},{name:'Молоко 2.5%',amount:150,unit:'мл',category:'Молочные',search:'молоко'},{name:'Яблоко',amount:150,unit:'г',category:'Фрукты',search:'яблоко'}]}
   ],
   lunch:[
-    {name:'Куриная грудка с рисом и овощами',kcal:520,protein:45,fat:10,carbs:58,steps:['Отвари рис 15-20 минут','Обжарь куриное филе 7 минут с каждой стороны','Отвари брокколи 5 минут, подай всё вместе'],ingredients:[{name:'Куриное филе',amount:160,unit:'г',category:'Мясо',search:'куриное филе'},{name:'Рис бурый',amount:80,unit:'г',category:'Крупы',search:'рис бурый'},{name:'Брокколи',amount:150,unit:'г',category:'Овощи',search:'брокколи'},{name:'Масло оливковое',amount:10,unit:'мл',category:'Масла',search:'масло оливковое'}]},
-    {name:'Говядина с гречкой и салатом',kcal:580,protein:42,fat:18,carbs:60,steps:['Отвари гречку 15 минут','Обжарь говядину по 4 минуты с каждой стороны','Нарежь овощи, заправь маслом'],ingredients:[{name:'Говядина',amount:150,unit:'г',category:'Мясо',search:'говядина вырезка'},{name:'Гречка',amount:80,unit:'г',category:'Крупы',search:'гречка'},{name:'Огурцы',amount:100,unit:'г',category:'Овощи',search:'огурцы'},{name:'Помидоры',amount:100,unit:'г',category:'Овощи',search:'помидоры'},{name:'Масло оливковое',amount:10,unit:'мл',category:'Масла',search:'масло оливковое'}]},
-    {name:'Рыба с картофелем',kcal:490,protein:38,fat:8,carbs:65,steps:['Запекай картофель 25 минут при 200°C','Запекай рыбу 15 минут с лимоном','Подай вместе'],ingredients:[{name:'Филе трески',amount:170,unit:'г',category:'Рыба',search:'филе трески'},{name:'Картофель',amount:220,unit:'г',category:'Овощи',search:'картофель'},{name:'Лимон',amount:30,unit:'г',category:'Фрукты',search:'лимон'},{name:'Масло оливковое',amount:10,unit:'мл',category:'Масла',search:'масло оливковое'}]},
-    {name:'Курица с макаронами',kcal:540,protein:42,fat:12,carbs:62,steps:['Отвари макароны 8-10 минут','Обжарь курицу, добавь томатную пасту и чеснок','Смешай всё вместе'],ingredients:[{name:'Куриное филе',amount:150,unit:'г',category:'Мясо',search:'куриное филе'},{name:'Макароны',amount:80,unit:'г',category:'Крупы',search:'макароны твердые сорта'},{name:'Томатная паста',amount:40,unit:'г',category:'Соусы',search:'томатная паста'},{name:'Чеснок',amount:5,unit:'г',category:'Овощи',search:'чеснок'}]}
+    {name:'Куриная грудка с рисом и овощами',kcal:520,protein:45,fat:10,carbs:58,steps:['Отвари рис 15-20 минут','Обжарь куриное филе 7 минут с каждой стороны','Отвари брокколи 5 минут, подай всё вместе'],ingredients:[{name:'Куриное филе',amount:160,unit:'г',category:'Мясо',search:'куриное филе'},{name:'Рис бурый',amount:80,unit:'г',category:'Крупы',search:'рис'},{name:'Брокколи',amount:150,unit:'г',category:'Овощи',search:'брокколи'},{name:'Масло оливковое',amount:10,unit:'мл',category:'Масла',search:'масло оливковое'}]},
+    {name:'Говядина с гречкой и салатом',kcal:580,protein:42,fat:18,carbs:60,steps:['Отвари гречку 15 минут','Обжарь говядину по 4 минуты с каждой стороны','Нарежь овощи, заправь маслом'],ingredients:[{name:'Говядина',amount:150,unit:'г',category:'Мясо',search:'говядина'},{name:'Гречка',amount:80,unit:'г',category:'Крупы',search:'гречка'},{name:'Огурцы',amount:100,unit:'г',category:'Овощи',search:'огурцы'},{name:'Помидоры',amount:100,unit:'г',category:'Овощи',search:'помидоры'},{name:'Масло оливковое',amount:10,unit:'мл',category:'Масла',search:'масло оливковое'}]},
+    {name:'Рыба с картофелем',kcal:490,protein:38,fat:8,carbs:65,steps:['Запекай картофель 25 минут при 200°C','Запекай рыбу 15 минут с лимоном','Подай вместе'],ingredients:[{name:'Филе трески',amount:170,unit:'г',category:'Рыба',search:'треска'},{name:'Картофель',amount:220,unit:'г',category:'Овощи',search:'картофель'},{name:'Лимон',amount:30,unit:'г',category:'Фрукты',search:'лимон'},{name:'Масло оливковое',amount:10,unit:'мл',category:'Масла',search:'масло оливковое'}]},
+    {name:'Курица с макаронами',kcal:540,protein:42,fat:12,carbs:62,steps:['Отвари макароны 8-10 минут','Обжарь курицу, добавь томатную пасту и чеснок','Смешай всё вместе'],ingredients:[{name:'Куриное филе',amount:150,unit:'г',category:'Мясо',search:'куриное филе'},{name:'Макароны',amount:80,unit:'г',category:'Крупы',search:'макароны'},{name:'Томатная паста',amount:40,unit:'г',category:'Соусы',search:'томатная паста'},{name:'Чеснок',amount:5,unit:'г',category:'Овощи',search:'чеснок'}]}
   ],
   snack:[
     {name:'Яблоко с миндалём',kcal:210,protein:6,fat:12,carbs:22,steps:['Нарежь яблоко','Подай с миндалём'],ingredients:[{name:'Яблоко',amount:200,unit:'г',category:'Фрукты',search:'яблоко'},{name:'Миндаль',amount:25,unit:'г',category:'Орехи',search:'миндаль'}]},
-    {name:'Йогурт с бананом',kcal:190,protein:10,fat:4,carbs:30,steps:['Выложи йогурт в миску','Нарежь банан, добавь сверху'],ingredients:[{name:'Йогурт натуральный',amount:200,unit:'г',category:'Молочные',search:'йогурт натуральный'},{name:'Банан',amount:100,unit:'г',category:'Фрукты',search:'банан'}]},
-    {name:'Творог с мёдом',kcal:170,protein:20,fat:5,carbs:12,steps:['Выложи творог','Полей мёдом'],ingredients:[{name:'Творог 5%',amount:150,unit:'г',category:'Молочные',search:'творог 5%'},{name:'Мёд',amount:15,unit:'г',category:'Сладкое',search:'мёд'}]},
-    {name:'Бутерброд с сыром',kcal:230,protein:12,fat:10,carbs:24,steps:['Поджарь хлеб','Выложи сыр и огурец'],ingredients:[{name:'Хлеб цельнозерновой',amount:60,unit:'г',category:'Хлеб',search:'хлеб цельнозерновой'},{name:'Сыр твёрдый',amount:30,unit:'г',category:'Молочные',search:'сыр твёрдый'},{name:'Огурцы',amount:50,unit:'г',category:'Овощи',search:'огурцы'}]}
+    {name:'Йогурт с бананом',kcal:190,protein:10,fat:4,carbs:30,steps:['Выложи йогурт в миску','Нарежь банан, добавь сверху'],ingredients:[{name:'Йогурт натуральный',amount:200,unit:'г',category:'Молочные',search:'йогурт'},{name:'Банан',amount:100,unit:'г',category:'Фрукты',search:'банан'}]},
+    {name:'Творог с мёдом',kcal:170,protein:20,fat:5,carbs:12,steps:['Выложи творог','Полей мёдом'],ingredients:[{name:'Творог 5%',amount:150,unit:'г',category:'Молочные',search:'творог'},{name:'Мёд',amount:15,unit:'г',category:'Сладкое',search:'мёд'}]},
+    {name:'Бутерброд с сыром',kcal:230,protein:12,fat:10,carbs:24,steps:['Поджарь хлеб','Выложи сыр и огурец'],ingredients:[{name:'Хлеб цельнозерновой',amount:60,unit:'г',category:'Хлеб',search:'хлеб'},{name:'Сыр твёрдый',amount:30,unit:'г',category:'Молочные',search:'сыр'},{name:'Огурцы',amount:50,unit:'г',category:'Овощи',search:'огурцы'}]}
   ],
   dinner:[
-    {name:'Запечённая рыба с овощами',kcal:410,protein:38,fat:18,carbs:22,steps:['Нарежь кабачок и помидоры','Выложи рыбу и овощи на противень','Запекай 20 минут при 180°C'],ingredients:[{name:'Филе лосося',amount:160,unit:'г',category:'Рыба',search:'филе лосося'},{name:'Кабачок',amount:150,unit:'г',category:'Овощи',search:'кабачок'},{name:'Помидоры черри',amount:100,unit:'г',category:'Овощи',search:'помидоры черри'},{name:'Масло оливковое',amount:10,unit:'мл',category:'Масла',search:'масло оливковое'}]},
-    {name:'Куриная грудка с салатом',kcal:380,protein:42,fat:14,carbs:18,steps:['Обжарь курицу 7 минут с каждой стороны','Нарежь овощи','Подай курицу на подушке из салата'],ingredients:[{name:'Куриное филе',amount:160,unit:'г',category:'Мясо',search:'куриное филе'},{name:'Листья салата',amount:80,unit:'г',category:'Овощи',search:'салат листовой'},{name:'Огурцы',amount:100,unit:'г',category:'Овощи',search:'огурцы'},{name:'Помидоры',amount:100,unit:'г',category:'Овощи',search:'помидоры'},{name:'Масло оливковое',amount:10,unit:'мл',category:'Масла',search:'масло оливковое'}]},
-    {name:'Омлет с овощами',kcal:360,protein:28,fat:22,carbs:12,steps:['Взбей яйца с молоком','Нарежь овощи','Вылей смесь на сковороду, добавь овощи и сыр, готовь 5 минут'],ingredients:[{name:'Яйца куриные',amount:3,unit:'шт',category:'Яйца',search:'яйца куриные С1'},{name:'Молоко 2.5%',amount:50,unit:'мл',category:'Молочные',search:'молоко 2.5'},{name:'Сыр твёрдый',amount:30,unit:'г',category:'Молочные',search:'сыр твёрдый'},{name:'Помидоры',amount:80,unit:'г',category:'Овощи',search:'помидоры'},{name:'Шпинат',amount:50,unit:'г',category:'Овощи',search:'шпинат'}]},
-    {name:'Творог с овощами',kcal:320,protein:30,fat:14,carbs:16,steps:['Нарежь огурцы и зелень','Смешай с творогом и сметаной','Посоли по вкусу'],ingredients:[{name:'Творог 5%',amount:200,unit:'г',category:'Молочные',search:'творог 5%'},{name:'Огурцы',amount:100,unit:'г',category:'Овощи',search:'огурцы'},{name:'Зелень',amount:20,unit:'г',category:'Овощи',search:'зелень укроп'},{name:'Сметана 15%',amount:30,unit:'г',category:'Молочные',search:'сметана 15%'}]}
+    {name:'Запечённая рыба с овощами',kcal:410,protein:38,fat:18,carbs:22,steps:['Нарежь кабачок и помидоры','Выложи рыбу и овощи на противень','Запекай 20 минут при 180°C'],ingredients:[{name:'Филе лосося',amount:160,unit:'г',category:'Рыба',search:'лосось'},{name:'Кабачок',amount:150,unit:'г',category:'Овощи',search:'кабачок'},{name:'Помидоры черри',amount:100,unit:'г',category:'Овощи',search:'помидоры'},{name:'Масло оливковое',amount:10,unit:'мл',category:'Масла',search:'масло оливковое'}]},
+    {name:'Куриная грудка с салатом',kcal:380,protein:42,fat:14,carbs:18,steps:['Обжарь курицу 7 минут с каждой стороны','Нарежь овощи','Подай курицу на подушке из салата'],ingredients:[{name:'Куриное филе',amount:160,unit:'г',category:'Мясо',search:'куриное филе'},{name:'Листья салата',amount:80,unit:'г',category:'Овощи',search:'салат'},{name:'Огурцы',amount:100,unit:'г',category:'Овощи',search:'огурцы'},{name:'Помидоры',amount:100,unit:'г',category:'Овощи',search:'помидоры'},{name:'Масло оливковое',amount:10,unit:'мл',category:'Масла',search:'масло оливковое'}]},
+    {name:'Омлет с овощами',kcal:360,protein:28,fat:22,carbs:12,steps:['Взбей яйца с молоком','Нарежь овощи','Вылей смесь на сковороду, добавь овощи и сыр, готовь 5 минут'],ingredients:[{name:'Яйца куриные',amount:3,unit:'шт',category:'Яйца',search:'яйца'},{name:'Молоко 2.5%',amount:50,unit:'мл',category:'Молочные',search:'молоко'},{name:'Сыр твёрдый',amount:30,unit:'г',category:'Молочные',search:'сыр'},{name:'Помидоры',amount:80,unit:'г',category:'Овощи',search:'помидоры'},{name:'Шпинат',amount:50,unit:'г',category:'Овощи',search:'шпинат'}]},
+    {name:'Творог с овощами',kcal:320,protein:30,fat:14,carbs:16,steps:['Нарежь огурцы и зелень','Смешай с творогом и сметаной','Посоли по вкусу'],ingredients:[{name:'Творог 5%',amount:200,unit:'г',category:'Молочные',search:'творог'},{name:'Огурцы',amount:100,unit:'г',category:'Овощи',search:'огурцы'},{name:'Зелень',amount:20,unit:'г',category:'Овощи',search:'укроп'},{name:'Сметана 15%',amount:30,unit:'г',category:'Молочные',search:'сметана'}]}
   ]
 };
+
+const isoRecipes=[
+  {name:'Классический',icon:'🍋',ingredients:'<strong>500 мл</strong> воды + <strong>1/4 ч.л.</strong> соли + <strong>1 ст.л.</strong> мёда + сок половины лимона',desc:'Базовый рецепт. Восстанавливает воду, натрий и глюкозу.'},
+  {name:'Цитрусовый',icon:'🍊',ingredients:'<strong>500 мл</strong> воды + <strong>1/4 ч.л.</strong> соли + <strong>1 ст.л.</strong> мёда + сок 1 апельсина',desc:'Больше витамина C. Приятный вкус, хорошо пьётся во время тренировки.'},
+  {name:'Ягодный',icon:'🫐',ingredients:'<strong>500 мл</strong> воды + <strong>1/4 ч.л.</strong> соли + <strong>1 ст.л.</strong> мёда + горсть размороженных ягод',desc:'Антиоксиданты + минералы. Идеален после интенсивной тренировки.'}
+];
 
 const isCardio=e=>e.cat==='КАРДИО';
 function loadPrefs(){try{return JSON.parse(localStorage.getItem('fit_prefs')||'{}')}catch(e){return{}}}
@@ -445,7 +525,7 @@ function renderPrograms(){
       <div class="program-icon">${p.icon}</div><div class="program-name">${p.name}</div><div class="program-desc">${p.desc}</div>
       <div class="program-stats"><span><span class="dot"></span>${p.duration}</span><span><span class="dot"></span>${p.exercises.length} упр.</span><span><span class="dot"></span>${p.difficulty}</span></div>
     </div>`).join('');
-  if(sub.ai){document.getElementById('programList').innerHTML+=`<div class="program-card ${selectedProgram==='ai'?'selected':''}" onclick="selectProgram('ai')" style="border-color:#00c7ff"><div class="program-icon">🤖</div><div class="program-name">ИИ-программа</div><div class="program-desc">Персональная под твою цель с прогрессией</div><div class="program-stats"><span><span class="dot" style="background:#00c7ff"></span>Адаптивная</span><span><span class="dot" style="background:#00c7ff"></span>Прогрессия</span></div></div>`;}
+  if(sub.standard){document.getElementById('programList').innerHTML+=`<div class="program-card ${selectedProgram==='ai'?'selected':''}" onclick="selectProgram('ai')" style="border-color:#00c7ff"><div class="program-icon">📋</div><div class="program-name">Расширенный доступ</div><div class="program-desc">Все программы + автоматическая прогрессия нагрузки</div><div class="program-stats"><span><span class="dot" style="background:#00c7ff"></span>Все программы</span><span><span class="dot" style="background:#00c7ff"></span>Прогрессия</span></div></div>`;}
   document.getElementById('startBtn').disabled=!selectedProgram;
 }
 function selectProgram(id){selectedProgram=id;renderPrograms();hap('light');}
@@ -510,6 +590,67 @@ function finish(){
 }
 function sendResult(){hap('success');logDay();tg.sendData('workout_completed');}
 
+// ===== ДОМА =====
+function renderHomePrograms(){
+  document.getElementById('homeProgramList').innerHTML=homePrograms.map(p=>`
+    <div class="home-program-card ${selectedHomeProgram===p.id?'selected':''}" onclick="selectHomeProgram('${p.id}')">
+      <div class="home-program-header">
+        <div class="home-program-name">${p.icon} ${p.name}</div>
+        <div class="home-program-diff ${p.diffClass}">${p.difficulty}</div>
+      </div>
+      <div class="home-program-desc">${p.desc}</div>
+      <div class="home-program-stats">
+        <span><span class="dot"></span>${p.duration}</span>
+        <span><span class="dot"></span>${p.exercises.length} упражнений</span>
+        <span><span class="dot"></span>${p.sets} подхода</span>
+      </div>
+    </div>`).join('');
+  document.getElementById('homeStartBtn').disabled=!selectedHomeProgram;
+}
+function selectHomeProgram(id){selectedHomeProgram=id;renderHomePrograms();hap('light');}
+function startHomeProgram(){
+  if(!selectedHomeProgram){alert('Выбери программу');return;}
+  hap('medium');
+  const program=homePrograms.find(p=>p.id===selectedHomeProgram);
+  currentHomeExercises=program.exercises.map(exId=>{const ex=allExercises.find(e=>e.id===exId);return{...ex,sets:program.sets};});
+  document.getElementById('homeProgramList').parentElement.parentElement.classList.add('hidden');
+  document.getElementById('homeProgram').classList.remove('hidden');
+  renderHomeExercises();
+}
+function backToHomePrograms(){
+  document.getElementById('homeProgram').classList.add('hidden');
+  document.getElementById('homeProgramList').parentElement.parentElement.classList.remove('hidden');
+  selectedHomeProgram=null;
+  renderHomePrograms();
+}
+function renderHomeExercises(){
+  const prefs=loadPrefs();const last=getLastSession();
+  document.getElementById('homeExList').innerHTML=currentHomeExercises.map(e=>{
+    const v=prefs[e.id]||{sets:e.sets,reps:e.reps,weight:e.weight};
+    const unit=isCardio(e)?(e.unit||'сек'):(e.id==='pl'?'сек':'повт');
+    let lastInfo='';
+    if(last&&last.exercises[e.id]){const lv=last.exercises[e.id];lastInfo=`<div class="last-session">Прошлый раз: <strong>${lv.sets}×${lv.reps} ${unit}</strong></div>`;}
+    let steppers;
+    if(isCardio(e)){const step=e.unit==='мин'?1:5;steppers=`<div class="steppers two"><div class="stp"><div class="k">Раунды</div><div class="v">${v.sets}</div><div class="r"><button onclick="chgHome('${e.id}','sets',-1)">−</button><button onclick="chgHome('${e.id}','sets',1)">+</button></div></div><div class="stp"><div class="k">${e.unit==='мин'?'Минут':'Секунд'}</div><div class="v">${v.reps}</div><div class="r"><button onclick="chgHome('${e.id}','reps',${-step})">−</button><button onclick="chgHome('${e.id}','reps',${step})">+</button></div></div></div>`;}
+    else{steppers=`<div class="steppers"><div class="stp"><div class="k">Подходы</div><div class="v">${v.sets}</div><div class="r"><button onclick="chgHome('${e.id}','sets',-1)">−</button><button onclick="chgHome('${e.id}','sets',1)">+</button></div></div><div class="stp"><div class="k">${unit==='сек'?'Секунд':'Повторы'}</div><div class="v">${v.reps}</div><div class="r"><button onclick="chgHome('${e.id}','reps',${unit==='сек'?15:-15})">−</button><button onclick="chgHome('${e.id}','reps',${unit==='сек'?15:1})">+</button></div></div></div>`;}
+    return `<div class="ex"><div class="ex-head"><div class="ex-name">${e.name}</div><div class="ex-tag">${e.tag}</div></div>${lastInfo}${visualHtml(e)}${steppers}${last?`<button class="btn ghost" onclick="loadLastHome('${e.id}')">↺ Загрузить прошлое</button>`:''}</div>`;
+  }).join('');
+}
+function chgHome(id,key,delta){hap('light');const p=loadPrefs();const e=currentHomeExercises.find(x=>x.id===id);const v=p[id]||{sets:e.sets,reps:e.reps,weight:e.weight};const min=isCardio(e)?(e.unit==='мин'?1:5):1;v[key]=Math.max(key==='weight'?0:min,v[key]+delta);p[id]=v;savePrefs(p);renderHomeExercises();}
+function loadLastHome(id){hap('medium');const last=getLastSession();if(!last||!last.exercises[id])return;const lv=last.exercises[id];const prefs=loadPrefs();prefs[id]={sets:lv.sets,reps:lv.reps,weight:lv.weight};savePrefs(prefs);renderHomeExercises();}
+function finishHome(){
+  hap('success');const prefs=loadPrefs();const history=loadHistory();const today=new Date().toISOString().slice(0,10);
+  const idx=history.findIndex(h=>h.date===today);const session={date:today,exercises:{},program:'home-'+selectedHomeProgram};
+  currentHomeExercises.forEach(e=>{session.exercises[e.id]=prefs[e.id]||{sets:e.sets,reps:e.reps,weight:e.weight};});
+  if(idx>=0)history[idx]=session;else history.push(session);saveHistory(history);
+  document.getElementById('homeProgram').classList.add('hidden');
+  document.getElementById('motivation').classList.remove('hidden');
+  const q=quotes[Math.floor(Math.random()*quotes.length)];
+  document.getElementById('quoteText').textContent='«'+q[0]+'»';document.getElementById('quoteAuthor').textContent='— '+q[1];
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ===== ДЫХАНИЕ =====
 const breathMethods=[
   {id:'triangle',name:'Расслабление',pattern:'4-7-8',desc:'Вдох 4 · Пауза 7 · Выдох 8',phases:[{name:'Вдох',dur:4000},{name:'Пауза',dur:7000},{name:'Выдох',dur:8000}],shape:'triangle',points:[[100,30],[170,150],[30,150]]},
   {id:'box',name:'Фокус (Navy SEALs)',pattern:'4-4-4-4',desc:'Вдох · Задержка · Выдох · Задержка',phases:[{name:'Вдох',dur:4000},{name:'Задержка',dur:4000},{name:'Выдох',dur:4000},{name:'Задержка',dur:4000}],shape:'box',points:[[40,40],[160,40],[160,160],[40,160]]},
@@ -564,6 +705,7 @@ function startBreath(){
   runPhase();
 }
 
+// ===== ПИТАНИЕ =====
 let weekMenu=null;
 let selectedDayIndex=0;
 
@@ -626,6 +768,7 @@ function regenerateWeek(){
   localStorage.setItem('fit_week_menu',JSON.stringify({generated:new Date().toISOString().slice(0,10),menu:weekMenu}));
   renderWeekDays();
   renderMeals();
+  renderIsotonics();
   hap('success');
 }
 
@@ -656,6 +799,7 @@ function selectDay(i){
   selectedDayIndex=i;
   renderWeekDays();
   renderMeals();
+  renderIsotonics();
   hap('light');
 }
 
@@ -680,7 +824,7 @@ function renderMeals(){
     const stepsHtml=scaled.steps&&scaled.steps.length?`<div class="recipe-toggle" onclick="toggleSteps(this)">👨‍🍳 Как приготовить</div><div class="recipe-steps hidden">${scaled.steps.map((s,i)=>`<div class="recipe-step"><div class="step-num">${i+1}</div><div class="step-text">${s}</div></div>`).join('')}</div>`:'';
     const ingredientsHtml=scaled.ingredients.map(ing=>{
       const amountStr=ing.amount%1===0?ing.amount:ing.amount.toFixed(1);
-      return `<div class="ingredient"><div class="ingredient-info"><div class="ingredient-name">${ing.name}</div><div class="ingredient-amount">${amountStr} ${ing.unit}</div></div><div class="ingredient-actions"><button class="btn small" onclick="openStore('${ing.search}')" style="background:#00a651">🛒 Доставка</button></div></div>`;
+      return `<div class="ingredient"><div class="ingredient-info"><div class="ingredient-name">${ing.name}</div><div class="ingredient-amount">${amountStr} ${ing.unit}</div></div><div class="ingredient-actions"><button class="btn small delivery" onclick="openDelivery()">🛒 Заказать</button></div></div>`;
     }).join('');
     return `<div class="meal-card"><div class="meal-header"><div class="meal-name">${mealIcons[mealKey]} ${mealNames[mealKey]}</div><div class="meal-kcal">${scaled.kcal} ккал</div></div><div class="meal-dish">${scaled.name}</div><div class="meal-macros"><span><span class="dot p"></span>Б ${scaled.protein}г</span><span><span class="dot f"></span>Ж ${scaled.fat}г</span><span><span class="dot c"></span>У ${scaled.carbs}г</span></div>${stepsHtml}${ingredientsHtml}</div>`;
   }).join('');
@@ -688,13 +832,62 @@ function renderMeals(){
 
 function toggleSteps(el){const steps=el.nextElementSibling;steps.classList.toggle('hidden');el.textContent=steps.classList.contains('hidden')?'👨‍🍳 Как приготовить':'👨‍🍳 Скрыть шаги';}
 
-function openStore(query){
+// ===== ДОСТАВКА =====
+function openDelivery(){
   hap('light');
-  const encoded=encodeURIComponent(query);
-  const url=`https://sbermarket.ru/search?query=${encoded}`;
-  window.open(url,'_blank');
+  // Просто открываем сайт доставки без поиска конкретного продукта
+  window.open('https://sbermarket.ru','_blank');
 }
 
+// ===== ИЗОТОНИКИ =====
+function renderIsotonics(){
+  if(!weekMenu)return;
+  const dayMenu=weekMenu[selectedDayIndex];
+  if(!dayMenu)return;
+  const section=document.getElementById('isoSection');
+  if(!section)return;
+  section.classList.remove('hidden');
+  section.innerHTML=`
+    <div class="iso-card">
+      <div class="iso-header">
+        <div class="iso-icon">🥤</div>
+        <div>
+          <div class="iso-title">Домашние изотоники</div>
+          <div class="iso-subtitle">Восстановление минералов и солей</div>
+        </div>
+      </div>
+      <div style="font-size:13px;color:#86868b;line-height:1.5;margin-bottom:14px">
+        Во время тренировки ты теряешь не только воду, но и натрий, калий, магний. Обычная вода не восполняет соли — нужен изотоник. Вот 3 простых рецепта из того, что есть дома.
+      </div>
+      ${isoRecipes.map(r=>`
+        <div class="iso-recipe">
+          <div class="iso-recipe-name">${r.icon} ${r.name}</div>
+          <div class="iso-ingredients">${r.ingredients}</div>
+          <div style="font-size:12px;color:#86868b;margin-top:6px">${r.desc}</div>
+        </div>
+      `).join('')}
+      <div class="iso-timing">
+        <div class="iso-time">
+          <div class="t-label">До тренировки</div>
+          <div class="t-value">200-300 мл</div>
+          <div style="font-size:10px;color:#86868b;margin-top:4px">за 30 мин</div>
+        </div>
+        <div class="iso-time">
+          <div class="t-label">Во время</div>
+          <div class="t-value">150-200 мл</div>
+          <div style="font-size:10px;color:#86868b;margin-top:4px">каждые 15-20 мин</div>
+        </div>
+        <div class="iso-time">
+          <div class="t-label">После</div>
+          <div class="t-value">300-500 мл</div>
+          <div style="font-size:10px;color:#86868b;margin-top:4px">в течение часа</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ===== ВОДА =====
 function getTodayWater(){
   const log=getWaterLog();
   const today=new Date().toISOString().slice(0,10);
@@ -744,10 +937,18 @@ function copyShoppingList(){
       });
     });
   });
+  if(!categories['Бакалея'])categories['Бакалея']={};
+  if(!categories['Бакалея']['Мёд'])categories['Бакалея']['Мёд']={amount:0,unit:'г'};
+  categories['Бакалея']['Мёд'].amount+=7*15;
+  if(!categories['Бакалея']['Соль'])categories['Бакалея']['Соль']={amount:0,unit:'г'};
+  categories['Бакалея']['Соль'].amount+=7*2;
+  if(!categories['Фрукты']['Лимоны'])categories['Фрукты']['Лимоны']={amount:0,unit:'шт'};
+  categories['Фрукты']['Лимоны'].amount+=4;
   let text='🛒 СПИСОК ПОКУПОК НА НЕДЕЛЮ\n';
   const dates=getWeekDates();
   text+=`📅 ${dates[0].day}.${dates[0].month} — ${dates[6].day}.${dates[6].month}\n`;
-  text+=`🔥 Норма: ${dailyKcal} ккал/день\n\n`;
+  text+=`🔥 Норма: ${dailyKcal} ккал/день\n`;
+  text+=`🥤 + ингредиенты для изотоников\n\n`;
   Object.keys(categories).forEach(cat=>{
     text+=`${cat}:\n`;
     Object.keys(categories[cat]).forEach(name=>{
@@ -779,31 +980,49 @@ function drawNutrition(){
   }else{
     renderWeekDays();
     renderMeals();
+    renderIsotonics();
   }
 }
 
+// ===== ТРЕНЕРЫ =====
 function updateTrainerUI(){
   const sub=getSubscription();
-  ['ai','human'].forEach(type=>{
-    const card=document.getElementById(type+'TrainerCard');
-    const btn=document.getElementById(type+'SubscribeBtn');
-    if(!card||!btn)return;
-    if(sub[type]){
-      card.querySelector('.trainer-price').textContent='✓ Активна до '+new Date(sub[type+'Until']).toLocaleDateString('ru-RU');
-      btn.textContent='✓ Подписка активна';btn.classList.add('locked');btn.onclick=null;
-      if(!card.querySelector('.trainer-badge')){const badge=document.createElement('div');badge.className='trainer-badge';badge.textContent='АКТИВНА';card.appendChild(badge);}
+  // Стандартные программы (бывший ai)
+  const stdCard=document.getElementById('standardTrainerCard');
+  const stdBtn=document.getElementById('standardSubscribeBtn');
+  if(stdCard&&stdBtn){
+    if(sub.standard||sub.ai){
+      const untilDate=sub.standardUntil||sub.aiUntil;
+      stdCard.querySelector('.trainer-price').textContent='✓ Активна до '+new Date(untilDate).toLocaleDateString('ru-RU');
+      stdBtn.textContent='✓ Подписка активна';stdBtn.classList.add('locked');stdBtn.onclick=null;
+      if(!stdCard.querySelector('.trainer-badge')){const badge=document.createElement('div');badge.className='trainer-badge';badge.textContent='АКТИВНА';stdCard.appendChild(badge);}
     }
-  });
+  }
+  // Персональный тренер (бывший human)
+  const persCard=document.getElementById('personalTrainerCard');
+  const persBtn=document.getElementById('personalSubscribeBtn');
+  if(persCard&&persBtn){
+    if(sub.personal||sub.human){
+      const untilDate=sub.personalUntil||sub.humanUntil;
+      persCard.querySelector('.trainer-price').textContent='✓ Активна до '+new Date(untilDate).toLocaleDateString('ru-RU');
+      persBtn.textContent='✓ Подписка активна';persBtn.classList.add('locked');persBtn.onclick=null;
+      if(!persCard.querySelector('.trainer-badge')){const badge=document.createElement('div');badge.className='trainer-badge';badge.textContent='АКТИВНА';persCard.appendChild(badge);}
+    }
+  }
 }
 function subscribeTrainer(type){
   const sub=getSubscription();
-  if(sub[type]){alert('Подписка уже активна');return;}
-  const confirmed=confirm(`Оформить подписку на ${type==='ai'?'ИИ-тренера (299 ₽/мес)':'Живого тренера (4 990 ₽/мес)'}?\n\nДемо: бесплатно на 30 дней.`);
+  const key=type==='standard'?'standard':'personal';
+  const legacyKey=type==='standard'?'ai':'human';
+  if(sub[key]||sub[legacyKey]){alert('Подписка уже активна');return;}
+  const price=type==='standard'?'200 ₽/мес':'2 000 ₽/мес';
+  const name=type==='standard'?'Стандартные программы':'Персональный тренер';
+  const confirmed=confirm(`Оформить подписку "${name}" (${price})?\n\nДемо: бесплатно на 30 дней.`);
   if(confirmed){
     const until=new Date();until.setDate(until.getDate()+30);
-    sub[type]=true;sub[type+'Until']=until.toISOString();saveSubscription(sub);
+    sub[key]=true;sub[key+'Until']=until.toISOString();saveSubscription(sub);
     updateTrainerUI();renderPrograms();hap('success');
-    alert(`✓ Подписка активна до ${until.toLocaleDateString('ru-RU')}`);
+    alert(`✓ Подписка "${name}" активна до ${until.toLocaleDateString('ru-RU')}`);
   }
 }
 
