@@ -324,7 +324,22 @@ h1{font-size:32px;font-weight:700;letter-spacing:-.03em;margin:26px 20px 6px}
 
 <script>
 const tg=window.Telegram.WebApp;tg.expand();tg.ready();
-function hap(t){try{tg.HapticFeedback.impactOccurred(t||'light')}catch(e){}}
+function drawNutrition()
+  const calories=calcDailyCalories();const macros=calcMacros();
+  document.getElementById('dailyCalories').textContent=calories;
+  document.getElementById('proteinGrams').textContent=macros.protein+'г';
+  document.getElementById('fatGrams').textContent=macros.fat+'г';
+  document.getElementById('carbsGrams').textContent=macros.carbs+'г';
+  updateWaterUI();
+  
+  // Гарантированно загружаем меню и рендерим
+  if(!weekMenu || weekMenu.length===0){
+    regenerateWeek();
+  } else {
+    renderWeekDays();
+    renderMeals();
+  }
+}}
 function switchTab(id,b){hap('light');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));document.getElementById('tab-'+id).classList.add('active');b.classList.add('active');if(id==='stats')drawStats();if(id==='nutrition')drawNutrition();if(id==='trainers')updateTrainerUI();if(id==='breath')initBreath();}
 
 const IMG='https://exercise-dataset.com/images/flat/';
@@ -687,7 +702,14 @@ function renderWeekDays(){
   const dates = getWeekDates();
   document.getElementById('weekDays').innerHTML = dates.map((d,i) => `<div class="day-chip ${i===selectedDayIndex?'active':''}" onclick="selectDay(${i})"><div class="dn">${d.name}</div><div class="dd">${d.day}</div></div>`).join('');
 }
-function selectDay(i){selectedDayIndex=i;renderWeekDays();renderMeals();hap('light');}
+function selectDay(i){
+  selectedDayIndex=i;
+  renderWeekDays();
+  renderMeals();
+  hap('light');
+  // Прокрутка к меню
+  document.getElementById('mealsContainer').scrollIntoView({behavior:'smooth'});
+}
 
 function scaleRecipe(recipe, targetKcal){
   const factor = targetKcal / recipe.kcal;
