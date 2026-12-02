@@ -25,6 +25,7 @@ h1{font-size:32px;font-weight:700;letter-spacing:-.03em;margin:26px 20px 6px}
 .btn.small{padding:8px 12px;font-size:12px;border-radius:10px;width:auto;margin-top:6px;margin-right:6px;display:inline-block}
 .btn.pyaterochka{background:#e30613}
 .btn.magnit{background:#00a651}
+.btn.water{background:#00c7ff;color:#000;font-weight:700}
 .btn.locked{background:rgba(255,255,255,.1);color:#86868b;cursor:not-allowed}
 .ex{border-bottom:1px solid rgba(255,255,255,.07);padding:18px 0}.ex:last-child{border-bottom:none}
 .ex-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
@@ -56,9 +57,6 @@ h1{font-size:32px;font-weight:700;letter-spacing:-.03em;margin:26px 20px 6px}
 .center{text-align:center;color:#86868b;font-size:14px}.hidden{display:none!important}
 .quote{font-size:22px;font-weight:700;line-height:1.4;letter-spacing:-.02em;margin:20px 0 12px}
 .quote-author{font-size:13px;color:#e10600;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-#breathSvg{width:100%;max-width:320px;display:block;margin:10px auto}
-#breathLabel{text-align:center;font-size:22px;font-weight:700;letter-spacing:-.02em;margin-top:6px}
-#breathCount{text-align:center;font-size:14px;color:#86868b;font-variant-numeric:tabular-nums}
 .rings{display:flex;justify-content:center;margin:10px 0 4px}
 .ring-row{display:flex;justify-content:space-around;padding:6px 0}
 .ring-row .ri{text-align:center;font-size:12px;color:#86868b}
@@ -90,9 +88,13 @@ h1{font-size:32px;font-weight:700;letter-spacing:-.03em;margin:26px 20px 6px}
 .modal p{font-size:14px;color:#86868b;margin-bottom:20px;line-height:1.4}
 .form-group{margin-bottom:14px}
 .form-group label{display:block;font-size:12px;color:#86868b;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;font-weight:600}
-.form-group input,.form-group select{width:100%;background:#000;border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:12px;color:#f5f5f7;font-size:16px;font-family:inherit}
-.form-group input:focus,.form-group select:focus{outline:none;border-color:#e10600}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:#000;border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:12px;color:#f5f5f7;font-size:16px;font-family:inherit}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:#e10600}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.checkbox-group{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.checkbox-group label{background:rgba(255,255,255,.08);padding:8px 14px;border-radius:10px;font-size:13px;cursor:pointer;border:1px solid rgba(255,255,255,.1)}
+.checkbox-group input{display:none}
+.checkbox-group input:checked+span{color:#e10600;font-weight:600}
 
 /* Программы */
 .program-card{background:rgba(28,28,30,0.85);backdrop-filter:blur(12px);border-radius:18px;padding:22px;margin-bottom:14px;border:1px solid rgba(255,255,255,.1);cursor:pointer;transition:transform .2s}
@@ -101,11 +103,11 @@ h1{font-size:32px;font-weight:700;letter-spacing:-.03em;margin:26px 20px 6px}
 .program-icon{font-size:40px;margin-bottom:10px}
 .program-name{font-size:20px;font-weight:700;margin-bottom:4px}
 .program-desc{font-size:14px;color:#86868b;margin-bottom:12px;line-height:1.4}
-.program-stats{display:flex;gap:16px;font-size:12px;color:#86868b}
+.program-stats{display:flex;gap:16px;font-size:12px;color:#86868b;flex-wrap:wrap}
 .program-stats span{display:flex;align-items:center;gap:4px}
 .program-stats .dot{width:6px;height:6px;border-radius:50%;background:#e10600}
 
-/* Карточки тренеров */
+/* Тренеры */
 .trainer-card{background:rgba(28,28,30,0.85);backdrop-filter:blur(12px);border-radius:20px;padding:22px;margin-bottom:14px;border:1px solid rgba(255,255,255,.1);position:relative;overflow:hidden}
 .trainer-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px}
 .trainer-card.ai::before{background:linear-gradient(90deg,#00c7ff,#30d158)}
@@ -129,17 +131,41 @@ h1{font-size:32px;font-weight:700;letter-spacing:-.03em;margin:26px 20px 6px}
 .macro-card.fat .value{color:#ffcc00}
 .macro-card.carbs .value{color:#30d158}
 
+/* Дни недели */
+.week-days{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px;scrollbar-width:none}
+.week-days::-webkit-scrollbar{display:none}
+.day-chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);color:#86868b;padding:10px 8px;border-radius:12px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0;text-align:center;min-width:50px}
+.day-chip.active{background:#e10600;color:#fff;border-color:#e10600}
+.day-chip .dn{font-size:10px;opacity:.7}
+.day-chip .dd{font-size:16px;font-weight:700}
+
+/* Трекер воды */
+.water-tracker{background:linear-gradient(135deg,rgba(0,199,255,0.15),rgba(0,199,255,0.05));border:1px solid rgba(0,199,255,0.3);border-radius:18px;padding:20px;margin-bottom:14px}
+.water-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.water-title{font-size:16px;font-weight:700;color:#00c7ff}
+.water-amount{font-size:28px;font-weight:700;color:#00c7ff}
+.water-goal{font-size:12px;color:#86868b}
+.water-bar{height:8px;background:rgba(0,199,255,0.2);border-radius:4px;overflow:hidden;margin:12px 0}
+.water-bar-fill{height:100%;background:linear-gradient(90deg,#00c7ff,#30d158);border-radius:4px;transition:width .3s}
+.water-buttons{display:flex;gap:8px;flex-wrap:wrap}
+.water-buttons .btn{margin:0;flex:1;min-width:80px}
+
 /* Приёмы пищи */
 .meal-card{background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:18px;margin-bottom:14px}
-.meal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.meal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .meal-name{font-size:18px;font-weight:700}
 .meal-kcal{font-size:13px;color:#e10600;font-weight:600}
+.meal-dish{font-size:14px;color:#f5f5f7;margin-bottom:10px;font-weight:500}
 .meal-macros{display:flex;gap:14px;font-size:12px;color:#86868b;margin-bottom:14px}
 .meal-macros span{display:flex;align-items:center;gap:4px}
 .meal-macros .dot{width:6px;height:6px;border-radius:50%;display:inline-block}
-.meal-macros .dot.p{background:#e10600}
-.meal-macros .dot.f{background:#ffcc00}
-.meal-macros .dot.c{background:#30d158}
+.meal-macros .dot.p{background:#e10600}.meal-macros .dot.f{background:#ffcc00}.meal-macros .dot.c{background:#30d158}
+.recipe-toggle{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 14px;font-size:13px;color:#00c7ff;cursor:pointer;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.recipe-steps{background:rgba(0,0,0,0.4);border-radius:10px;padding:14px;margin-bottom:10px}
+.recipe-step{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.recipe-step:last-child{border-bottom:none}
+.step-num{background:#e10600;color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.step-text{font-size:13px;color:#f5f5f7;line-height:1.4}
 .ingredient{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)}
 .ingredient:last-child{border-bottom:none}
 .ingredient-info{flex:1}
@@ -149,9 +175,16 @@ h1{font-size:32px;font-weight:700;letter-spacing:-.03em;margin:26px 20px 6px}
 .copy-toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:#30d158;color:#000;padding:12px 24px;border-radius:12px;font-weight:600;font-size:14px;z-index:300;opacity:0;transition:opacity .3s;pointer-events:none}
 .copy-toast.show{opacity:1}
 
-/* Lock overlay */
-.lock-overlay{position:relative}
-.lock-overlay::after{content:"🔒";position:absolute;inset:0;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;font-size:48px;border-radius:18px}
+/* Дыхание — методики */
+.breath-methods{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none}
+.breath-methods::-webkit-scrollbar{display:none}
+.breath-method{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);color:#86868b;padding:10px 14px;border-radius:12px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.breath-method.active{background:#e10600;color:#fff;border-color:#e10600}
+.breath-method .bm-name{font-size:12px}
+.breath-method .bm-pattern{font-size:10px;opacity:.7;margin-top:2px}
+#breathSvg{width:100%;max-width:320px;display:block;margin:10px auto}
+#breathLabel{text-align:center;font-size:22px;font-weight:700;letter-spacing:-.02em;margin-top:6px}
+#breathCount{text-align:center;font-size:14px;color:#86868b;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -163,126 +196,107 @@ h1{font-size:32px;font-weight:700;letter-spacing:-.03em;margin:26px 20px 6px}
 <div id="regModal" class="modal-overlay hidden">
   <div class="modal">
     <h2>👋 Добро пожаловать</h2>
-    <p>Расскажи о себе — я рассчитаю калории, БЖУ и подберу программу под твою цель.</p>
-    <div class="form-group">
-      <label>Вес, кг</label>
-      <input type="number" id="regWeight" placeholder="75" min="30" max="200">
-    </div>
+    <p>Расскажи о себе — рассчитаю калории, БЖУ и подберу программу.</p>
+    <div class="form-group"><label>Вес, кг</label><input type="number" id="regWeight" placeholder="75" min="30" max="200"></div>
     <div class="form-row">
-      <div class="form-group">
-        <label>Рост, см</label>
-        <input type="number" id="regHeight" placeholder="175" min="100" max="250">
-      </div>
-      <div class="form-group">
-        <label>Возраст</label>
-        <input type="number" id="regAge" placeholder="25" min="14" max="100">
-      </div>
+      <div class="form-group"><label>Рост, см</label><input type="number" id="regHeight" placeholder="175" min="100" max="250"></div>
+      <div class="form-group"><label>Возраст</label><input type="number" id="regAge" placeholder="25" min="14" max="100"></div>
     </div>
+    <div class="form-group"><label>Пол</label><select id="regGender"><option value="male">Мужской</option><option value="female">Женский</option></select></div>
+    <div class="form-group"><label>Твоя цель</label><select id="regGoal"><option value="lose">Похудение</option><option value="maintain">Поддержание формы</option><option value="gain">Набор массы</option><option value="endurance">Выносливость</option></select></div>
     <div class="form-group">
-      <label>Пол</label>
-      <select id="regGender">
-        <option value="male">Мужской</option>
-        <option value="female">Женский</option>
-      </select>
+      <label>Предпочтения в питании</label>
+      <div class="checkbox-group">
+        <label><input type="checkbox" value="vegetarian" class="pref-check"><span>🥬 Вегетарианство</span></label>
+        <label><input type="checkbox" value="no-pork" class="pref-check"><span>🚫 Без свинины</span></label>
+        <label><input type="checkbox" value="no-fish" class="pref-check"><span>🚫 Без рыбы</span></label>
+        <label><input type="checkbox" value="no-dairy" class="pref-check"><span>🚫 Без молочного</span></label>
+        <label><input type="checkbox" value="no-gluten" class="pref-check"><span>🚫 Без глютена</span></label>
+        <label><input type="checkbox" value="spicy" class="pref-check"><span>🌶️ Острое</span></label>
+      </div>
     </div>
-    <div class="form-group">
-      <label>Твоя цель</label>
-      <select id="regGoal">
-        <option value="lose">Похудение</option>
-        <option value="maintain">Поддержание формы</option>
-        <option value="gain">Набор массы</option>
-        <option value="endurance">Выносливость</option>
-      </select>
-    </div>
+    <div class="form-group"><label>Аллергии / непереносимости (через запятую)</label><input type="text" id="regAllergies" placeholder="орехи, лактоза..."></div>
     <button class="btn" onclick="saveProfile()">Начать тренировки</button>
   </div>
 </div>
 
 <div id="tab-workout" class="tab active">
   <h1>Тренировка</h1><p class="subtitle">Выбери программу или создай свою</p>
-  
-  <!-- Экран выбора программы -->
   <div id="programSelect" class="section">
-    <div class="card" style="margin-bottom:14px">
-      <h2>Готовые программы</h2>
-      <p style="font-size:14px;color:#86868b;margin-bottom:14px">Выбери программу под свой уровень и цель</p>
-      <div id="programList"></div>
-    </div>
+    <div class="card" style="margin-bottom:14px"><h2>Готовые программы</h2><p style="font-size:14px;color:#86868b;margin-bottom:14px">Выбери программу под свой уровень</p><div id="programList"></div></div>
     <button class="btn" onclick="startSelectedProgram()" id="startBtn" disabled>Начать тренировку</button>
   </div>
-  
-  <!-- Экран тренировки -->
   <div id="program" class="section hidden">
     <button class="btn ghost" onclick="backToPrograms()" style="margin-bottom:14px">← Назад к программам</button>
     <div id="recBox"></div>
     <div class="card"><div id="exList"></div></div>
     <button class="btn green" onclick="finish()">Завершить тренировку</button>
   </div>
-  
   <div id="motivation" class="section hidden"><div class="card" style="text-align:center;padding:34px 22px"><h2 style="margin-bottom:20px">Финиш прямой</h2><div class="quote" id="quoteText"></div><div class="quote-author" id="quoteAuthor"></div><button class="btn" style="margin-top:26px" onclick="sendResult()">Отправить результат</button></div></div>
 </div>
 
 <div id="tab-breath" class="tab">
-  <h1>Дыхание</h1><p class="subtitle">Треугольник дыхания · вдох 4 · пауза 7 · выдох 8</p>
+  <h1>Дыхание</h1><p class="subtitle">Выбери методику</p>
   <div class="section"><div class="card" style="text-align:center">
-    <svg id="breathSvg" viewBox="0 0 200 180"><polygon points="100,20 30,150 170,150" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="3"/><circle id="ball" r="14" cx="100" cy="20" fill="#e10600"/></svg>
-    <div id="breathLabel">Готов</div><div id="breathCount">0:00</div><button class="btn" onclick="startBreath()">Начать</button>
+    <div class="breath-methods" id="breathMethods"></div>
+    <svg id="breathSvg" viewBox="0 0 200 180"></svg>
+    <div id="breathLabel">Готов</div>
+    <div id="breathCount">0:00</div>
+    <button class="btn" onclick="startBreath()">Начать</button>
   </div></div>
 </div>
 
 <div id="tab-nutrition" class="tab">
-  <h1>Питание</h1><p class="subtitle">Меню на сегодня под твою цель</p>
+  <h1>Питание</h1><p class="subtitle">Меню на неделю под твою цель</p>
   <div class="section"><div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
       <h2 style="margin:0">Суточная норма</h2>
-      <button class="btn small" onclick="regenerateMenu()" style="margin:0">🔄 Новое меню</button>
+      <button class="btn small" onclick="regenerateWeek()" style="margin:0">🔄 Новое меню</button>
     </div>
-    <div style="text-align:center;margin:10px 0">
-      <div style="font-size:42px;font-weight:700;color:#e10600" id="dailyCalories">0</div>
-      <div style="font-size:13px;color:#86868b;margin-top:4px">ккал / день</div>
-    </div>
+    <div style="text-align:center;margin:10px 0"><div style="font-size:42px;font-weight:700;color:#e10600" id="dailyCalories">0</div><div style="font-size:13px;color:#86868b;margin-top:4px">ккал / день</div></div>
     <div class="macro-row">
       <div class="macro-card protein"><div class="label">Белки</div><div class="value" id="proteinGrams">0г</div></div>
       <div class="macro-card fat"><div class="label">Жиры</div><div class="value" id="fatGrams">0г</div></div>
       <div class="macro-card carbs"><div class="label">Углеводы</div><div class="value" id="carbsGrams">0г</div></div>
     </div>
   </div></div>
+  <div class="section">
+    <div class="water-tracker">
+      <div class="water-header">
+        <div><div class="water-title">💧 Вода сегодня</div><div class="water-goal">Норма: <span id="waterGoal">0</span> мл</div></div>
+        <div style="text-align:right"><div class="water-amount"><span id="waterCurrent">0</span> мл</div></div>
+      </div>
+      <div class="water-bar"><div class="water-bar-fill" id="waterBarFill" style="width:0%"></div></div>
+      <div class="water-buttons">
+        <button class="btn water" onclick="addWater(150)">+150 мл</button>
+        <button class="btn water" onclick="addWater(250)">+250 мл</button>
+        <button class="btn water" onclick="addWater(500)">+500 мл</button>
+        <button class="btn ghost" onclick="resetWater()" style="flex:0;padding:8px 14px">↺</button>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="week-days" id="weekDays"></div>
+  </div>
   <div class="section" id="mealsContainer"></div>
   <div class="section">
-    <button class="btn" onclick="copyShoppingList()">📋 Скопировать список покупок</button>
+    <button class="btn" onclick="copyShoppingList()">📋 Скопировать список покупок на неделю</button>
   </div>
 </div>
 
 <div id="tab-trainers" class="tab">
-  <h1>Тренеры</h1>
-  <p class="subtitle">Выбери свой уровень поддержки</p>
+  <h1>Тренеры</h1><p class="subtitle">Выбери свой уровень поддержки</p>
   <div class="section">
     <div class="trainer-card ai" id="aiTrainerCard">
-      <div class="trainer-icon">🤖</div>
-      <div class="trainer-name">ИИ-тренер</div>
-      <div class="trainer-price">299 ₽ / месяц</div>
-      <div class="trainer-desc">Персональный ИИ-наставник, который анализирует каждую твою тренировку и адаптирует программу в реальном времени.</div>
-      <ul class="trainer-features">
-        <li>Персональная программа под твою цель</li>
-        <li>Автоматическая прогрессия нагрузки</li>
-        <li>Анализирует историю и прогресс</li>
-        <li>Рекомендации по дням тренировок</li>
-        <li>Составляет план питания под цели</li>
-      </ul>
+      <div class="trainer-icon">🤖</div><div class="trainer-name">ИИ-тренер</div><div class="trainer-price">299 ₽ / месяц</div>
+      <div class="trainer-desc">Персональный ИИ-наставник, который анализирует каждую тренировку и адаптирует программу.</div>
+      <ul class="trainer-features"><li>Персональная программа под цель</li><li>Автоматическая прогрессия нагрузки</li><li>Анализирует историю и прогресс</li><li>Рекомендации по дням</li><li>План питания под цели</li></ul>
       <button class="btn premium" id="aiSubscribeBtn" onclick="subscribeTrainer('ai')">Оформить подписку</button>
     </div>
     <div class="trainer-card human" id="humanTrainerCard">
-      <div class="trainer-icon">👨‍🏫</div>
-      <div class="trainer-name">Живой тренер</div>
-      <div class="trainer-price">4 990 ₽ / месяц</div>
-      <div class="trainer-desc">Сертифицированный тренер с опытом 5+ лет. Живое общение, контроль техники и полная ответственность за твой результат.</div>
-      <ul class="trainer-features">
-        <li>Видеозвонки 2 раза в неделю по 30 минут</li>
-        <li>Проверка техники по видео в чате</li>
-        <li>Индивидуальная программа под цели</li>
-        <li>Работа с травмами и ограничениями</li>
-        <li>Мотивация и контроль дисциплины</li>
-      </ul>
+      <div class="trainer-icon">👨‍🏫</div><div class="trainer-name">Живой тренер</div><div class="trainer-price">4 990 ₽ / месяц</div>
+      <div class="trainer-desc">Сертифицированный тренер с опытом 5+ лет. Живое общение и контроль техники.</div>
+      <ul class="trainer-features"><li>Видеозвонки 2 раза в неделю</li><li>Проверка техники по видео</li><li>Индивидуальная программа</li><li>Работа с травмами</li><li>Мотивация и контроль</li></ul>
       <button class="btn premium" id="humanSubscribeBtn" onclick="subscribeTrainer('human')">Оформить подписку</button>
     </div>
   </div>
@@ -290,14 +304,7 @@ h1{font-size:32px;font-weight:700;letter-spacing:-.03em;margin:26px 20px 6px}
 
 <div id="tab-stats" class="tab">
   <h1>Прогресс</h1><p class="subtitle">Активность за неделю</p>
-  <div class="section"><div class="card">
-    <div class="rings"><svg id="ringsSvg" width="180" height="180" viewBox="0 0 180 180"></svg></div>
-    <div class="ring-row">
-      <div class="ri"><span class="ring-dot" style="background:#e10600"></span>Тренировки<div class="rv" id="r1">0</div></div>
-      <div class="ri"><span class="ring-dot" style="background:#30d158"></span>Калории<div class="rv" id="r2">0</div></div>
-      <div class="ri"><span class="ring-dot" style="background:#00c7ff"></span>Дыхание<div class="rv" id="r3">0</div></div>
-    </div>
-  </div></div>
+  <div class="section"><div class="card"><div class="rings"><svg id="ringsSvg" width="180" height="180" viewBox="0 0 180 180"></svg></div><div class="ring-row"><div class="ri"><span class="ring-dot" style="background:#e10600"></span>Тренировки<div class="rv" id="r1">0</div></div><div class="ri"><span class="ring-dot" style="background:#30d158"></span>Калории<div class="rv" id="r2">0</div></div><div class="ri"><span class="ring-dot" style="background:#00c7ff"></span>Дыхание<div class="rv" id="r3">0</div></div></div></div></div>
   <div class="section"><div class="card"><h2>Дни активности</h2><div class="chart-wrap"><svg id="chartSvg" width="100%" height="120" viewBox="0 0 300 120"></svg></div></div></div>
   <div class="section"><div class="card"><h2>Сожжено калорий</h2><div id="caloriesList"></div></div></div>
   <div class="section"><div class="card"><h2>История тренировок</h2><div id="historyList"></div></div></div>
@@ -313,12 +320,12 @@ h1{font-size:32px;font-weight:700;letter-spacing:-.03em;margin:26px 20px 6px}
   <button class="nav-btn" onclick="switchTab('stats',this)"><span class="nav-icon">▤</span><span>Прогресс</span></button>
 </div>
 
-<div class="copy-toast" id="copyToast">✓ Список скопирован</div>
+<div class="copy-toast" id="copyToast">✓ Скопировано</div>
 
 <script>
 const tg=window.Telegram.WebApp;tg.expand();tg.ready();
 function hap(t){try{tg.HapticFeedback.impactOccurred(t||'light')}catch(e){}}
-function switchTab(id,b){hap('light');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));document.getElementById('tab-'+id).classList.add('active');b.classList.add('active');if(id==='stats')drawStats();if(id==='nutrition')drawNutrition();if(id==='trainers')updateTrainerUI();}
+function switchTab(id,b){hap('light');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));document.getElementById('tab-'+id).classList.add('active');b.classList.add('active');if(id==='stats')drawStats();if(id==='nutrition')drawNutrition();if(id==='trainers')updateTrainerUI();if(id==='breath')initBreath();}
 
 const IMG='https://exercise-dataset.com/images/flat/';
 const allExercises=[
@@ -338,75 +345,71 @@ const allExercises=[
   {id:'jj',name:'Джампинг Джек',cat:'КАРДИО',tag:'КАРДИО',sets:3,reps:30,weight:0,slug:'jumping-jacks',t:'sp',unit:'сек',met:8.0},
   {id:'mc',name:'Скалолаз',cat:'КАРДИО',tag:'КАРДИО',sets:3,reps:30,weight:0,slug:'mountain-climbers',t:'sp',unit:'сек',met:8.0},
   {id:'bcr',name:'Медвежий ход',cat:'КАРДИО',tag:'КАРДИО',sets:3,reps:30,weight:0,slug:'bear-crawl',t:'m',unit:'сек',met:8.0},
-  {id:'brop',name:'Канаты (двойной удар)',cat:'КАРДИО',tag:'КАРДИО',sets:3,reps:30,weight:0,slug:'battle-rope-double-slam',t:'m',unit:'сек',met:8.0},
+  {id:'brop',name:'Канаты',cat:'КАРДИО',tag:'КАРДИО',sets:3,reps:30,weight:0,slug:'battle-rope-double-slam',t:'m',unit:'сек',met:8.0},
   {id:'run',name:'Бег',cat:'КАРДИО',tag:'КАРДИО',sets:1,reps:20,weight:0,slug:'running',t:'m',unit:'мин',met:8.0},
   {id:'tm',name:'Беговая дорожка',cat:'КАРДИО',tag:'КАРДИО',sets:1,reps:20,weight:0,slug:'treadmill-running',t:'m',unit:'мин',met:8.0},
   {id:'el',name:'Эллипсоид',cat:'КАРДИО',tag:'КАРДИО',sets:1,reps:20,weight:0,slug:'elliptical-trainer',t:'m',unit:'мин',met:8.0},
-  {id:'ab',name:'Велотренажёр Air Bike',cat:'КАРДИО',tag:'КАРДИО',sets:1,reps:15,weight:0,slug:'air-bike',t:'m',unit:'мин',met:8.0}
+  {id:'ab',name:'Велотренажёр',cat:'КАРДИО',tag:'КАРДИО',sets:1,reps:15,weight:0,slug:'air-bike',t:'m',unit:'мин',met:8.0}
 ];
 
-// ===== ПРОГРАММЫ =====
 const programs = [
-  {
-    id: 'quickstart',
-    name: 'Быстрый старт',
-    icon: '⚡',
-    desc: 'Идеально для новичков. 20 минут, всё тело.',
-    duration: '20 мин',
-    exercises: ['sq', 'pu', 'pl', 'mc'],
-    sets: 2,
-    difficulty: 'Начинающий'
-  },
-  {
-    id: 'strength',
-    name: 'Сила и масса',
-    icon: '💪',
-    desc: 'Акцент на ноги и грудь. 40 минут интенсивной работы.',
-    duration: '40 мин',
-    exercises: ['sq', 'bp', 'br', 'lu', 'sh'],
-    sets: 4,
-    difficulty: 'Продвинутый'
-  },
-  {
-    id: 'cardio',
-    name: 'Жиросжигание',
-    icon: '🔥',
-    desc: 'Кардио + кор. 30 минут высокого темпа.',
-    duration: '30 мин',
-    exercises: ['jj', 'mc', 'bcr', 'cr', 'pl'],
-    sets: 3,
-    difficulty: 'Средний'
-  }
+  {id:'quickstart',name:'Быстрый старт',icon:'⚡',desc:'Для новичков. 20 минут, всё тело.',duration:'20 мин',exercises:['sq','pu','pl','mc'],sets:2,difficulty:'Начинающий'},
+  {id:'strength',name:'Сила и масса',icon:'💪',desc:'Акцент на ноги и грудь. 40 минут.',duration:'40 мин',exercises:['sq','bp','br','lu','sh'],sets:4,difficulty:'Продвинутый'},
+  {id:'cardio',name:'Жиросжигание',icon:'🔥',desc:'Кардио + кор. 30 минут высокого темпа.',duration:'30 мин',exercises:['jj','mc','bcr','cr','pl'],sets:3,difficulty:'Средний'}
 ];
 
-let selectedProgram = null;
-let currentProgramExercises = [];
+let selectedProgram=null;
+let currentProgramExercises=[];
 
-// ===== БАЗА РЕЦЕПТОВ =====
+// ===== РЕЦЕПТЫ С ШАГАМИ =====
 const recipes = {
   breakfast: [
-    {name: 'Овсянка с бананом и мёдом', kcal: 320, protein: 10, fat: 6, carbs: 58, ingredients: [{name: 'Овсяные хлопья', amount: 60, unit: 'г', category: 'Крупы', search: 'овсяные хлопья'}, {name: 'Молоко 2.5%', amount: 150, unit: 'мл', category: 'Молочные', search: 'молоко 2.5'}, {name: 'Банан', amount: 100, unit: 'г', category: 'Фрукты', search: 'банан'}, {name: 'Мёд', amount: 15, unit: 'г', category: 'Сладкое', search: 'мёд'}]},
-    {name: 'Яичница с тостом и авокадо', kcal: 380, protein: 22, fat: 24, carbs: 18, ingredients: [{name: 'Яйца куриные', amount: 2, unit: 'шт', category: 'Яйца', search: 'яйца куриные С1'}, {name: 'Хлеб цельнозерновой', amount: 60, unit: 'г', category: 'Хлеб', search: 'хлеб цельнозерновой'}, {name: 'Авокадо', amount: 50, unit: 'г', category: 'Овощи', search: 'авокадо'}, {name: 'Масло оливковое', amount: 5, unit: 'мл', category: 'Масла', search: 'масло оливковое'}]},
-    {name: 'Творог с ягодами и орехами', kcal: 290, protein: 28, fat: 12, carbs: 18, ingredients: [{name: 'Творог 5%', amount: 180, unit: 'г', category: 'Молочные', search: 'творог 5%'}, {name: 'Ягоды (черника/малина)', amount: 80, unit: 'г', category: 'Ягоды', search: 'ягоды замороженные'}, {name: 'Миндаль', amount: 20, unit: 'г', category: 'Орехи', search: 'миндаль'}]},
-    {name: 'Гречка с молоком и яблоком', kcal: 340, protein: 12, fat: 5, carbs: 62, ingredients: [{name: 'Гречка', amount: 70, unit: 'г', category: 'Крупы', search: 'гречка'}, {name: 'Молоко 2.5%', amount: 150, unit: 'мл', category: 'Молочные', search: 'молоко 2.5'}, {name: 'Яблоко', amount: 150, unit: 'г', category: 'Фрукты', search: 'яблоко'}]}
+    {name:'Овсянка с бананом и мёдом',kcal:320,protein:10,fat:6,carbs:58,
+     steps:['Залей овсянку горячим молоком, перемешай','Нарежь банан кружочками','Выложи банан сверху, полей мёдом'],
+     ingredients:[{name:'Овсяные хлопья',amount:60,unit:'г',category:'Крупы',search:'овсяные хлопья'},{name:'Молоко 2.5%',amount:150,unit:'мл',category:'Молочные',search:'молоко 2.5'},{name:'Банан',amount:100,unit:'г',category:'Фрукты',search:'банан'},{name:'Мёд',amount:15,unit:'г',category:'Сладкое',search:'мёд'}]},
+    {name:'Яичница с тостом и авокадо',kcal:380,protein:22,fat:24,carbs:18,
+     steps:['Разогрей сковороду с маслом','Разбей яйца, жарь 3-4 минуты','Поджарь хлеб, выложи нарезанное авокадо'],
+     ingredients:[{name:'Яйца куриные',amount:2,unit:'шт',category:'Яйца',search:'яйца куриные С1'},{name:'Хлеб цельнозерновой',amount:60,unit:'г',category:'Хлеб',search:'хлеб цельнозерновой'},{name:'Авокадо',amount:50,unit:'г',category:'Овощи',search:'авокадо'},{name:'Масло оливковое',amount:5,unit:'мл',category:'Масла',search:'масло оливковое'}]},
+    {name:'Творог с ягодами и орехами',kcal:290,protein:28,fat:12,carbs:18,
+     steps:['Выложи творог в миску','Добавь ягоды сверху','Посыпь измельчённым миндалём'],
+     ingredients:[{name:'Творог 5%',amount:180,unit:'г',category:'Молочные',search:'творог 5%'},{name:'Ягоды',amount:80,unit:'г',category:'Ягоды',search:'ягоды замороженные'},{name:'Миндаль',amount:20,unit:'г',category:'Орехи',search:'миндаль'}]},
+    {name:'Гречка с молоком и яблоком',kcal:340,protein:12,fat:5,carbs:62,
+     steps:['Отвари гречку 15 минут','Залей горячим молоком','Нарежь яблоко, добавь сверху'],
+     ingredients:[{name:'Гречка',amount:70,unit:'г',category:'Крупы',search:'гречка'},{name:'Молоко 2.5%',amount:150,unit:'мл',category:'Молочные',search:'молоко 2.5'},{name:'Яблоко',amount:150,unit:'г',category:'Фрукты',search:'яблоко'}]}
   ],
   lunch: [
-    {name: 'Куриная грудка с рисом и овощами', kcal: 520, protein: 45, fat: 10, carbs: 58, ingredients: [{name: 'Куриное филе', amount: 160, unit: 'г', category: 'Мясо', search: 'куриное филе'}, {name: 'Рис бурый', amount: 80, unit: 'г', category: 'Крупы', search: 'рис бурый'}, {name: 'Овощи (брокколи/морковь)', amount: 150, unit: 'г', category: 'Овощи', search: 'брокколи'}, {name: 'Масло оливковое', amount: 10, unit: 'мл', category: 'Масла', search: 'масло оливковое'}]},
-    {name: 'Говядина с гречкой и салатом', kcal: 580, protein: 42, fat: 18, carbs: 60, ingredients: [{name: 'Говядина (вырезка)', amount: 150, unit: 'г', category: 'Мясо', search: 'говядина вырезка'}, {name: 'Гречка', amount: 80, unit: 'г', category: 'Крупы', search: 'гречка'}, {name: 'Огурцы', amount: 100, unit: 'г', category: 'Овощи', search: 'огурцы'}, {name: 'Помидоры', amount: 100, unit: 'г', category: 'Овощи', search: 'помидоры'}, {name: 'Масло оливковое', amount: 10, unit: 'мл', category: 'Масла', search: 'масло оливковое'}]},
-    {name: 'Рыба (треска) с картофелем', kcal: 490, protein: 38, fat: 8, carbs: 65, ingredients: [{name: 'Филе трески', amount: 170, unit: 'г', category: 'Рыба', search: 'филе трески'}, {name: 'Картофель', amount: 220, unit: 'г', category: 'Овощи', search: 'картофель'}, {name: 'Лимон', amount: 30, unit: 'г', category: 'Фрукты', search: 'лимон'}, {name: 'Масло оливковое', amount: 10, unit: 'мл', category: 'Масла', search: 'масло оливковое'}]},
-    {name: 'Курица с макаронами и томатным соусом', kcal: 540, protein: 42, fat: 12, carbs: 62, ingredients: [{name: 'Куриное филе', amount: 150, unit: 'г', category: 'Мясо', search: 'куриное филе'}, {name: 'Макароны (твёрдые сорта)', amount: 80, unit: 'г', category: 'Крупы', search: 'макароны твердые сорта'}, {name: 'Томатная паста', amount: 40, unit: 'г', category: 'Соусы', search: 'томатная паста'}, {name: 'Чеснок', amount: 5, unit: 'г', category: 'Овощи', search: 'чеснок'}]}
+    {name:'Куриная грудка с рисом и овощами',kcal:520,protein:45,fat:10,carbs:58,
+     steps:['Отвари рис 15-20 минут','Обжарь куриное филе 7 минут с каждой стороны','Отвари брокколи 5 минут, подай всё вместе'],
+     ingredients:[{name:'Куриное филе',amount:160,unit:'г',category:'Мясо',search:'куриное филе'},{name:'Рис бурый',amount:80,unit:'г',category:'Крупы',search:'рис бурый'},{name:'Брокколи',amount:150,unit:'г',category:'Овощи',search:'брокколи'},{name:'Масло оливковое',amount:10,unit:'мл',category:'Масла',search:'масло оливковое'}]},
+    {name:'Говядина с гречкой и салатом',kcal:580,protein:42,fat:18,carbs:60,
+     steps:['Отвари гречку 15 минут','Обжарь говядину по 4 минуты с каждой стороны','Нарежь овощи, заправь маслом'],
+     ingredients:[{name:'Говядина',amount:150,unit:'г',category:'Мясо',search:'говядина вырезка'},{name:'Гречка',amount:80,unit:'г',category:'Крупы',search:'гречка'},{name:'Огурцы',amount:100,unit:'г',category:'Овощи',search:'огурцы'},{name:'Помидоры',amount:100,unit:'г',category:'Овощи',search:'помидоры'},{name:'Масло оливковое',amount:10,unit:'мл',category:'Масла',search:'масло оливковое'}]},
+    {name:'Рыба с картофелем',kcal:490,protein:38,fat:8,carbs:65,
+     steps:['Запекай картофель 25 минут при 200°C','Запекай рыбу 15 минут с лимоном','Подай вместе'],
+     ingredients:[{name:'Филе трески',amount:170,unit:'г',category:'Рыба',search:'филе трески'},{name:'Картофель',amount:220,unit:'г',category:'Овощи',search:'картофель'},{name:'Лимон',amount:30,unit:'г',category:'Фрукты',search:'лимон'},{name:'Масло оливковое',amount:10,unit:'мл',category:'Масла',search:'масло оливковое'}]},
+    {name:'Курица с макаронами',kcal:540,protein:42,fat:12,carbs:62,
+     steps:['Отвари макароны 8-10 минут','Обжарь курицу, добавь томатную пасту и чеснок','Смешай всё вместе'],
+     ingredients:[{name:'Куриное филе',amount:150,unit:'г',category:'Мясо',search:'куриное филе'},{name:'Макароны',amount:80,unit:'г',category:'Крупы',search:'макароны твердые сорта'},{name:'Томатная паста',amount:40,unit:'г',category:'Соусы',search:'томатная паста'},{name:'Чеснок',amount:5,unit:'г',category:'Овощи',search:'чеснок'}]}
   ],
   snack: [
-    {name: 'Яблоко с миндалём', kcal: 210, protein: 6, fat: 12, carbs: 22, ingredients: [{name: 'Яблоко', amount: 200, unit: 'г', category: 'Фрукты', search: 'яблоко'}, {name: 'Миндаль', amount: 25, unit: 'г', category: 'Орехи', search: 'миндаль'}]},
-    {name: 'Йогурт с бананом', kcal: 190, protein: 10, fat: 4, carbs: 30, ingredients: [{name: 'Йогурт натуральный', amount: 200, unit: 'г', category: 'Молочные', search: 'йогурт натуральный'}, {name: 'Банан', amount: 100, unit: 'г', category: 'Фрукты', search: 'банан'}]},
-    {name: 'Творог с мёдом', kcal: 170, protein: 20, fat: 5, carbs: 12, ingredients: [{name: 'Творог 5%', amount: 150, unit: 'г', category: 'Молочные', search: 'творог 5%'}, {name: 'Мёд', amount: 15, unit: 'г', category: 'Сладкое', search: 'мёд'}]},
-    {name: 'Бутерброд с сыром и овощами', kcal: 230, protein: 12, fat: 10, carbs: 24, ingredients: [{name: 'Хлеб цельнозерновой', amount: 60, unit: 'г', category: 'Хлеб', search: 'хлеб цельнозерновой'}, {name: 'Сыр твёрдый', amount: 30, unit: 'г', category: 'Молочные', search: 'сыр твёрдый'}, {name: 'Огурцы', amount: 50, unit: 'г', category: 'Овощи', search: 'огурцы'}]}
+    {name:'Яблоко с миндалём',kcal:210,protein:6,fat:12,carbs:22,steps:['Нарежь яблоко','Подай с миндалём'],ingredients:[{name:'Яблоко',amount:200,unit:'г',category:'Фрукты',search:'яблоко'},{name:'Миндаль',amount:25,unit:'г',category:'Орехи',search:'миндаль'}]},
+    {name:'Йогурт с бананом',kcal:190,protein:10,fat:4,carbs:30,steps:['Выложи йогурт в миску','Нарежь банан, добавь сверху'],ingredients:[{name:'Йогурт натуральный',amount:200,unit:'г',category:'Молочные',search:'йогурт натуральный'},{name:'Банан',amount:100,unit:'г',category:'Фрукты',search:'банан'}]},
+    {name:'Творог с мёдом',kcal:170,protein:20,fat:5,carbs:12,steps:['Выложи творог','Полей мёдом'],ingredients:[{name:'Творог 5%',amount:150,unit:'г',category:'Молочные',search:'творог 5%'},{name:'Мёд',amount:15,unit:'г',category:'Сладкое',search:'мёд'}]},
+    {name:'Бутерброд с сыром',kcal:230,protein:12,fat:10,carbs:24,steps:['Поджарь хлеб','Выложи сыр и огурец'],ingredients:[{name:'Хлеб цельнозерновой',amount:60,unit:'г',category:'Хлеб',search:'хлеб цельнозерновой'},{name:'Сыр твёрдый',amount:30,unit:'г',category:'Молочные',search:'сыр твёрдый'},{name:'Огурцы',amount:50,unit:'г',category:'Овощи',search:'огурцы'}]}
   ],
   dinner: [
-    {name: 'Запечённая рыба с овощами', kcal: 410, protein: 38, fat: 18, carbs: 22, ingredients: [{name: 'Филе лосося/форели', amount: 160, unit: 'г', category: 'Рыба', search: 'филе лосося'}, {name: 'Кабачок', amount: 150, unit: 'г', category: 'Овощи', search: 'кабачок'}, {name: 'Помидоры черри', amount: 100, unit: 'г', category: 'Овощи', search: 'помидоры черри'}, {name: 'Масло оливковое', amount: 10, unit: 'мл', category: 'Масла', search: 'масло оливковое'}]},
-    {name: 'Куриная грудка с салатом', kcal: 380, protein: 42, fat: 14, carbs: 18, ingredients: [{name: 'Куриное филе', amount: 160, unit: 'г', category: 'Мясо', search: 'куриное филе'}, {name: 'Листья салата', amount: 80, unit: 'г', category: 'Овощи', search: 'салат листовой'}, {name: 'Огурцы', amount: 100, unit: 'г', category: 'Овощи', search: 'огурцы'}, {name: 'Помидоры', amount: 100, unit: 'г', category: 'Овощи', search: 'помидоры'}, {name: 'Масло оливковое', amount: 10, unit: 'мл', category: 'Масла', search: 'масло оливковое'}]},
-    {name: 'Омлет с овощами и сыром', kcal: 360, protein: 28, fat: 22, carbs: 12, ingredients: [{name: 'Яйца куриные', amount: 3, unit: 'шт', category: 'Яйца', search: 'яйца куриные С1'}, {name: 'Молоко 2.5%', amount: 50, unit: 'мл', category: 'Молочные', search: 'молоко 2.5'}, {name: 'Сыр твёрдый', amount: 30, unit: 'г', category: 'Молочные', search: 'сыр твёрдый'}, {name: 'Помидоры', amount: 80, unit: 'г', category: 'Овощи', search: 'помидоры'}, {name: 'Шпинат', amount: 50, unit: 'г', category: 'Овощи', search: 'шпинат'}]},
-    {name: 'Творог с овощами и зеленью', kcal: 320, protein: 30, fat: 14, carbs: 16, ingredients: [{name: 'Творог 5%', amount: 200, unit: 'г', category: 'Молочные', search: 'творог 5%'}, {name: 'Огурцы', amount: 100, unit: 'г', category: 'Овощи', search: 'огурцы'}, {name: 'Зелень (укроп/петрушка)', amount: 20, unit: 'г', category: 'Овощи', search: 'зелень укроп'}, {name: 'Сметана 15%', amount: 30, unit: 'г', category: 'Молочные', search: 'сметана 15%'}]}
+    {name:'Запечённая рыба с овощами',kcal:410,protein:38,fat:18,carbs:22,
+     steps:['Нарежь кабачок и помидоры','Выложи рыбу и овощи на противень','Запекай 20 минут при 180°C'],
+     ingredients:[{name:'Филе лосося',amount:160,unit:'г',category:'Рыба',search:'филе лосося'},{name:'Кабачок',amount:150,unit:'г',category:'Овощи',search:'кабачок'},{name:'Помидоры черри',amount:100,unit:'г',category:'Овощи',search:'помидоры черри'},{name:'Масло оливковое',amount:10,unit:'мл',category:'Масла',search:'масло оливковое'}]},
+    {name:'Куриная грудка с салатом',kcal:380,protein:42,fat:14,carbs:18,
+     steps:['Обжарь курицу 7 минут с каждой стороны','Нарежь овощи','Подай курицу на подушке из салата'],
+     ingredients:[{name:'Куриное филе',amount:160,unit:'г',category:'Мясо',search:'куриное филе'},{name:'Листья салата',amount:80,unit:'г',category:'Овощи',search:'салат листовой'},{name:'Огурцы',amount:100,unit:'г',category:'Овощи',search:'огурцы'},{name:'Помидоры',amount:100,unit:'г',category:'Овощи',search:'помидоры'},{name:'Масло оливковое',amount:10,unit:'мл',category:'Масла',search:'масло оливковое'}]},
+    {name:'Омлет с овощами',kcal:360,protein:28,fat:22,carbs:12,
+     steps:['Взбей яйца с молоком','Нарежь овощи','Вылей смесь на сковороду, добавь овощи и сыр, готовь 5 минут'],
+     ingredients:[{name:'Яйца куриные',amount:3,unit:'шт',category:'Яйца',search:'яйца куриные С1'},{name:'Молоко 2.5%',amount:50,unit:'мл',category:'Молочные',search:'молоко 2.5'},{name:'Сыр твёрдый',amount:30,unit:'г',category:'Молочные',search:'сыр твёрдый'},{name:'Помидоры',amount:80,unit:'г',category:'Овощи',search:'помидоры'},{name:'Шпинат',amount:50,unit:'г',category:'Овощи',search:'шпинат'}]},
+    {name:'Творог с овощами',kcal:320,protein:30,fat:14,carbs:16,
+     steps:['Нарежь огурцы и зелень','Смешай с творогом и сметаной','Посоли по вкусу'],
+     ingredients:[{name:'Творог 5%',amount:200,unit:'г',category:'Молочные',search:'творог 5%'},{name:'Огурцы',amount:100,unit:'г',category:'Овощи',search:'огурцы'},{name:'Зелень',amount:20,unit:'г',category:'Овощи',search:'зелень укроп'},{name:'Сметана 15%',amount:30,unit:'г',category:'Молочные',search:'сметана 15%'}]}
   ]
 };
 
@@ -420,41 +423,31 @@ function getProfile(){try{return JSON.parse(localStorage.getItem('fit_profile')|
 function saveProfileData(p){localStorage.setItem('fit_profile',JSON.stringify(p))}
 function getSubscription(){try{return JSON.parse(localStorage.getItem('fit_subscription')||'{}')}catch(e){return{}}}
 function saveSubscription(s){localStorage.setItem('fit_subscription',JSON.stringify(s))}
+function getWaterLog(){try{return JSON.parse(localStorage.getItem('fit_water')||'{}')}catch(e){return{}}}
+function saveWaterLog(w){localStorage.setItem('fit_water',JSON.stringify(w))}
 
-// Формула Миффлина-Сан Жеора
 function calcDailyCalories(){
   const p=getProfile();if(!p)return 0;
   let bmr=10*p.weight+6.25*p.height-5*p.age;
   bmr+=p.gender==='male'?5:-161;
-  const activity=1.375;
-  let calories=bmr*activity;
-  if(p.goal==='lose')calories-=500;
-  else if(p.goal==='gain')calories+=300;
+  let calories=bmr*1.375;
+  if(p.goal==='lose')calories-=500;else if(p.goal==='gain')calories+=300;
   return Math.round(calories);
 }
-
+function calcWaterGoal(){const p=getProfile();if(!p)return 2000;return Math.round(p.weight*30);}
 function calcMacros(){
   const p=getProfile();if(!p)return{protein:0,fat:0,carbs:0};
   const calories=calcDailyCalories();
-  let proteinPerKg=1.6;
-  if(p.goal==='gain')proteinPerKg=2.0;
-  else if(p.goal==='lose')proteinPerKg=2.2;
-  const protein=Math.round(p.weight*proteinPerKg);
-  const fat=Math.round(p.weight*1.0);
-  const proteinCal=protein*4;
-  const fatCal=fat*9;
-  const carbsCal=calories-proteinCal-fatCal;
-  const carbs=Math.round(carbsCal/4);
+  let proteinPerKg=1.6;if(p.goal==='gain')proteinPerKg=2.0;else if(p.goal==='lose')proteinPerKg=2.2;
+  const protein=Math.round(p.weight*proteinPerKg);const fat=Math.round(p.weight*1.0);
+  const carbs=Math.round((calories-protein*4-fat*9)/4);
   return{protein,fat,carbs};
 }
-
-function calcCalories(ex, prefs){
+function calcCalories(ex,prefs){
   const profile=getProfile();if(!profile)return 0;
   const v=prefs[ex.id]||{sets:ex.sets,reps:ex.reps,weight:ex.weight};
-  const met=ex.met||5;
-  let minutes=0;
-  if(isCardio(ex)){minutes=ex.unit==='мин'?v.reps:v.reps/60;minutes*=v.sets;}
-  else{minutes=v.sets*2;}
+  const met=ex.met||5;let minutes=0;
+  if(isCardio(ex)){minutes=ex.unit==='мин'?v.reps:v.reps/60;minutes*=v.sets;}else{minutes=v.sets*2;}
   return Math.round(met*profile.weight*(minutes/60));
 }
 
@@ -462,134 +455,56 @@ function stepHtml(slug,label,steps){
   const first=steps[0];
   return `<div class="pose-card"><img data-slug="${slug}" data-step="${first}" data-steps="${steps.join(',')}" src="${IMG}${slug}-${first}.webp" onerror="imgFail(this)"><div class="pose-label">${label}</div></div>`;
 }
-function imgFail(el){
-  const steps=el.dataset.steps.split(',');
-  const i=steps.indexOf(el.dataset.step)+1;
-  if(i<steps.length){el.dataset.step=steps[i];el.src=IMG+el.dataset.slug+'-'+steps[i]+'.webp';}
-  else{const c=el.closest('.pose-card');if(c)c.style.display='none';}
-}
-function visualHtml(e){
-  if(e.t==='m')return `<div class="exercise-visual single">${stepHtml(e.slug,'ПОЗИЦИЯ',['main','start','peak'])}</div>`;
-  return `<div class="exercise-visual">${stepHtml(e.slug,'СТАРТ',['start','peak','main'])}${stepHtml(e.slug,'ПИК',['peak','start','main'])}</div>`;
-}
+function imgFail(el){const steps=el.dataset.steps.split(',');const i=steps.indexOf(el.dataset.step)+1;if(i<steps.length){el.dataset.step=steps[i];el.src=IMG+el.dataset.slug+'-'+steps[i]+'.webp';}else{const c=el.closest('.pose-card');if(c)c.style.display='none';}}
+function visualHtml(e){if(e.t==='m')return `<div class="exercise-visual single">${stepHtml(e.slug,'ПОЗИЦИЯ',['main','start','peak'])}</div>`;return `<div class="exercise-visual">${stepHtml(e.slug,'СТАРТ',['start','peak','main'])}${stepHtml(e.slug,'ПИК',['peak','start','main'])}</div>`;}
 
-function checkProfile(){
-  const p=getProfile();
-  if(!p){document.getElementById('regModal').classList.remove('hidden');}
-  else{renderPrograms();}
-}
+function checkProfile(){const p=getProfile();if(!p){document.getElementById('regModal').classList.remove('hidden');}else{renderPrograms();}}
 function saveProfile(){
   const w=parseFloat(document.getElementById('regWeight').value);
   const h=parseFloat(document.getElementById('regHeight').value);
   const a=parseInt(document.getElementById('regAge').value);
   const g=document.getElementById('regGender').value;
   const goal=document.getElementById('regGoal').value;
-  if(!w||!h||!a){alert('Заполни все поля');return;}
-  saveProfileData({weight:w,height:h,age:a,gender:g,goal:goal});
+  const prefs=Array.from(document.querySelectorAll('.pref-check:checked')).map(c=>c.value);
+  const allergies=document.getElementById('regAllergies').value.trim();
+  if(!w||!h||!a){alert('Заполни вес, рост и возраст');return;}
+  saveProfileData({weight:w,height:h,age:a,gender:g,goal:goal,preferences:prefs,allergies:allergies});
   document.getElementById('regModal').classList.add('hidden');
-  renderPrograms();
-  hap('success');
+  renderPrograms();hap('success');
 }
 
 // ===== ПРОГРАММЫ =====
 function renderPrograms(){
-  const sub = getSubscription();
-  document.getElementById('programList').innerHTML = programs.map(p => `
+  const sub=getSubscription();
+  document.getElementById('programList').innerHTML=programs.map(p=>`
     <div class="program-card ${selectedProgram===p.id?'selected':''}" onclick="selectProgram('${p.id}')">
-      <div class="program-icon">${p.icon}</div>
-      <div class="program-name">${p.name}</div>
-      <div class="program-desc">${p.desc}</div>
-      <div class="program-stats">
-        <span><span class="dot"></span>${p.duration}</span>
-        <span><span class="dot"></span>${p.exercises.length} упражнений</span>
-        <span><span class="dot"></span>${p.difficulty}</span>
-      </div>
-    </div>
-  `).join('');
-  
-  // Если есть подписка ИИ — добавляем карточку ИИ-программы
-  if(sub.ai){
-    document.getElementById('programList').innerHTML += `
-      <div class="program-card ${selectedProgram==='ai'?'selected':''}" onclick="selectProgram('ai')" style="border-color:#00c7ff">
-        <div class="program-icon">🤖</div>
-        <div class="program-name">ИИ-программа</div>
-        <div class="program-desc">Персональная программа под твою цель с автоматической прогрессией</div>
-        <div class="program-stats">
-          <span><span class="dot" style="background:#00c7ff"></span>Адаптивная</span>
-          <span><span class="dot" style="background:#00c7ff"></span>Прогрессия</span>
-        </div>
-      </div>
-    `;
-  }
-  
-  document.getElementById('startBtn').disabled = !selectedProgram;
+      <div class="program-icon">${p.icon}</div><div class="program-name">${p.name}</div><div class="program-desc">${p.desc}</div>
+      <div class="program-stats"><span><span class="dot"></span>${p.duration}</span><span><span class="dot"></span>${p.exercises.length} упр.</span><span><span class="dot"></span>${p.difficulty}</span></div>
+    </div>`).join('');
+  if(sub.ai){document.getElementById('programList').innerHTML+=`<div class="program-card ${selectedProgram==='ai'?'selected':''}" onclick="selectProgram('ai')" style="border-color:#00c7ff"><div class="program-icon">🤖</div><div class="program-name">ИИ-программа</div><div class="program-desc">Персональная под твою цель с прогрессией</div><div class="program-stats"><span><span class="dot" style="background:#00c7ff"></span>Адаптивная</span><span><span class="dot" style="background:#00c7ff"></span>Прогрессия</span></div></div>`;}
+  document.getElementById('startBtn').disabled=!selectedProgram;
 }
-
-function selectProgram(id){
-  selectedProgram = id;
-  renderPrograms();
-  hap('light');
-}
-
+function selectProgram(id){selectedProgram=id;renderPrograms();hap('light');}
 function startSelectedProgram(){
   if(!selectedProgram){alert('Выбери программу');return;}
   hap('medium');
-  
-  if(selectedProgram === 'ai'){
-    // ИИ-программа — генерируем на основе цели
-    generateAIProgram();
-  } else {
-    // Стандартная программа
-    const program = programs.find(p => p.id === selectedProgram);
-    currentProgramExercises = program.exercises.map(exId => {
-      const ex = allExercises.find(e => e.id === exId);
-      return {...ex, sets: program.sets};
-    });
-  }
-  
+  if(selectedProgram==='ai')generateAIProgram();
+  else{const program=programs.find(p=>p.id===selectedProgram);currentProgramExercises=program.exercises.map(exId=>{const ex=allExercises.find(e=>e.id===exId);return{...ex,sets:program.sets};});}
   document.getElementById('programSelect').classList.add('hidden');
   document.getElementById('program').classList.remove('hidden');
-  renderRecs();
-  renderExercises();
+  renderRecs();renderExercises();
 }
-
 function generateAIProgram(){
-  const profile = getProfile();
-  if(!profile){alert('Заполни профиль');return;}
-  
-  // Логика ИИ: подбираем упражнения под цель
-  let exerciseIds = [];
-  if(profile.goal === 'lose'){
-    // Похудение — больше кардио
-    exerciseIds = ['jj', 'mc', 'bcr', 'sq', 'cr'];
-  } else if(profile.goal === 'gain'){
-    // Масса — больше силовых
-    exerciseIds = ['sq', 'bp', 'br', 'lu', 'sh'];
-  } else if(profile.goal === 'endurance'){
-    // Выносливость — кардио + кор
-    exerciseIds = ['run', 'mc', 'pl', 'jj', 'bc'];
-  } else {
-    // Поддержание — микс
-    exerciseIds = ['sq', 'pu', 'pl', 'mc', 'cr'];
-  }
-  
-  // Прогрессия: если есть история — увеличиваем нагрузку
-  const history = loadHistory();
-  const lastSession = history.length ? history[history.length - 1] : null;
-  const baseSets = lastSession ? 3 : 2;
-  
-  currentProgramExercises = exerciseIds.map(exId => {
-    const ex = allExercises.find(e => e.id === exId);
-    return {...ex, sets: baseSets};
-  });
+  const profile=getProfile();if(!profile){alert('Заполни профиль');return;}
+  let exerciseIds;
+  if(profile.goal==='lose')exerciseIds=['jj','mc','bcr','sq','cr'];
+  else if(profile.goal==='gain')exerciseIds=['sq','bp','br','lu','sh'];
+  else if(profile.goal==='endurance')exerciseIds=['run','mc','pl','jj','bc'];
+  else exerciseIds=['sq','pu','pl','mc','cr'];
+  const history=loadHistory();const baseSets=history.length?3:2;
+  currentProgramExercises=exerciseIds.map(exId=>{const ex=allExercises.find(e=>e.id===exId);return{...ex,sets:baseSets};});
 }
-
-function backToPrograms(){
-  document.getElementById('program').classList.add('hidden');
-  document.getElementById('programSelect').classList.remove('hidden');
-  selectedProgram = null;
-  renderPrograms();
-}
+function backToPrograms(){document.getElementById('program').classList.add('hidden');document.getElementById('programSelect').classList.remove('hidden');selectedProgram=null;renderPrograms();}
 
 function renderExercises(){
   const prefs=loadPrefs();const last=getLastSession();
@@ -597,56 +512,30 @@ function renderExercises(){
     const v=prefs[e.id]||{sets:e.sets,reps:e.reps,weight:e.weight};
     const unit=isCardio(e)?(e.unit||'сек'):(e.id==='pl'?'сек':'повт');
     let lastInfo='';
-    if(last&&last.exercises[e.id]){
-      const lv=last.exercises[e.id];
-      lastInfo=`<div class="last-session">Прошлый раз: <strong>${lv.sets}×${lv.reps} ${unit}</strong>${(!isCardio(e)&&lv.weight)?', '+lv.weight+' кг':''}</div>`;
-    }
+    if(last&&last.exercises[e.id]){const lv=last.exercises[e.id];lastInfo=`<div class="last-session">Прошлый раз: <strong>${lv.sets}×${lv.reps} ${unit}</strong>${(!isCardio(e)&&lv.weight)?', '+lv.weight+' кг':''}</div>`;}
     let steppers;
-    if(isCardio(e)){
-      const step=e.unit==='мин'?1:5;
-      steppers=`<div class="steppers two">
-        <div class="stp"><div class="k">Раунды</div><div class="v">${v.sets}</div><div class="r"><button onclick="chg('${e.id}','sets',-1)">−</button><button onclick="chg('${e.id}','sets',1)">+</button></div></div>
-        <div class="stp"><div class="k">${e.unit==='мин'?'Минут':'Секунд'}</div><div class="v">${v.reps}</div><div class="r"><button onclick="chg('${e.id}','reps',${-step})">−</button><button onclick="chg('${e.id}','reps',${step})">+</button></div></div>
-      </div>`;
-    }else{
-      steppers=`<div class="steppers">
-        <div class="stp"><div class="k">Подходы</div><div class="v">${v.sets}</div><div class="r"><button onclick="chg('${e.id}','sets',-1)">−</button><button onclick="chg('${e.id}','sets',1)">+</button></div></div>
-        <div class="stp"><div class="k">${unit==='сек'?'Секунд':'Повторы'}</div><div class="v">${v.reps}</div><div class="r"><button onclick="chg('${e.id}','reps',${unit==='сек'?15:-15})">−</button><button onclick="chg('${e.id}','reps',${unit==='сек'?15:1})">+</button></div></div>
-        <div class="stp"><div class="k">Вес, кг</div><div class="v">${v.weight}</div><div class="r"><button onclick="chg('${e.id}','weight',-2.5)">−</button><button onclick="chg('${e.id}','weight',2.5)">+</button></div></div>
-      </div>`;
-    }
-    return `<div class="ex"><div class="ex-head"><div class="ex-name">${e.name}</div><div class="ex-tag">${e.tag}</div></div>
-      ${lastInfo}${visualHtml(e)}${steppers}
-      ${last?`<button class="btn ghost" onclick="loadLast('${e.id}')">↺ Загрузить прошлое</button>`:''}
-    </div>`;
+    if(isCardio(e)){const step=e.unit==='мин'?1:5;steppers=`<div class="steppers two"><div class="stp"><div class="k">Раунды</div><div class="v">${v.sets}</div><div class="r"><button onclick="chg('${e.id}','sets',-1)">−</button><button onclick="chg('${e.id}','sets',1)">+</button></div></div><div class="stp"><div class="k">${e.unit==='мин'?'Минут':'Секунд'}</div><div class="v">${v.reps}</div><div class="r"><button onclick="chg('${e.id}','reps',${-step})">−</button><button onclick="chg('${e.id}','reps',${step})">+</button></div></div></div>`;}
+    else{steppers=`<div class="steppers"><div class="stp"><div class="k">Подходы</div><div class="v">${v.sets}</div><div class="r"><button onclick="chg('${e.id}','sets',-1)">−</button><button onclick="chg('${e.id}','sets',1)">+</button></div></div><div class="stp"><div class="k">${unit==='сек'?'Секунд':'Повторы'}</div><div class="v">${v.reps}</div><div class="r"><button onclick="chg('${e.id}','reps',${unit==='сек'?15:-15})">−</button><button onclick="chg('${e.id}','reps',${unit==='сек'?15:1})">+</button></div></div><div class="stp"><div class="k">Вес, кг</div><div class="v">${v.weight}</div><div class="r"><button onclick="chg('${e.id}','weight',-2.5)">−</button><button onclick="chg('${e.id}','weight',2.5)">+</button></div></div></div>`;}
+    return `<div class="ex"><div class="ex-head"><div class="ex-name">${e.name}</div><div class="ex-tag">${e.tag}</div></div>${lastInfo}${visualHtml(e)}${steppers}${last?`<button class="btn ghost" onclick="loadLast('${e.id}')">↺ Загрузить прошлое</button>`:''}</div>`;
   }).join('');
 }
-
 function getRecommendation(){
   const h=loadHistory();if(h.length<2)return null;
   const last=h[h.length-1],prev=h[h.length-2];
   const daysDiff=Math.max(1,(new Date(last.date)-new Date(prev.date))/(1000*60*60*24));
   let totalChange=0,count=0;
-  currentProgramExercises.forEach(e=>{
-    const lv=last.exercises[e.id]||{sets:e.sets,reps:e.reps,weight:e.weight};
-    const pv=prev.exercises[e.id]||{sets:e.sets,reps:e.reps,weight:e.weight};
-    const lvT=lv.sets*lv.reps*(lv.weight||1);const pvT=pv.sets*pv.reps*(pv.weight||1);
-    if(pvT>0){totalChange+=(lvT-pvT)/pvT;count++}
-  });
+  currentProgramExercises.forEach(e=>{const lv=last.exercises[e.id]||{sets:e.sets,reps:e.reps,weight:e.weight};const pv=prev.exercises[e.id]||{sets:e.sets,reps:e.reps,weight:e.weight};const lvT=lv.sets*lv.reps*(lv.weight||1);const pvT=pv.sets*pv.reps*(pv.weight||1);if(pvT>0){totalChange+=(lvT-pvT)/pvT;count++;}});
   const wk=count>0?(totalChange/count)*(7/daysDiff):0;
-  if(wk>0.15)return{type:'danger',title:'⚠️ Слишком быстрый прогресс',text:'Рост нагрузки >15% в неделю — риск травмы. Добавляй не более 10% в неделю.'};
-  if(wk<-0.05)return{type:'warn',title:'📉 Пора добавить нагрузку',text:'2+ недели без роста. Мышцы адаптировались. Добавь 1-2 повтора или +2.5 кг.'};
-  if(wk>=0.03&&wk<=0.1)return{type:'good',title:'🔥 Отличный темп!',text:'Рост 3-10% в неделю — идеальная зона прогресса без риска травм.'};
+  if(wk>0.15)return{type:'danger',title:'⚠️ Слишком быстрый прогресс',text:'Рост >15% в неделю — риск травмы. Добавляй не более 10%.'};
+  if(wk<-0.05)return{type:'warn',title:'📉 Пора добавить нагрузку',text:'2+ недели без роста. Добавь 1-2 повтора или +2.5 кг.'};
+  if(wk>=0.03&&wk<=0.1)return{type:'good',title:'🔥 Отличный темп!',text:'Рост 3-10% в неделю — идеальная зона.'};
   return null;
 }
 function renderRecs(){const rec=getRecommendation();const box=document.getElementById('recBox');if(!rec){box.innerHTML='';return}box.innerHTML=`<div class="rec-box ${rec.type}"><div class="rec-title">${rec.title}</div><div class="rec-text">${rec.text}</div></div>`;}
-
 function loadLast(id){hap('medium');const last=getLastSession();if(!last||!last.exercises[id])return;const lv=last.exercises[id];const prefs=loadPrefs();prefs[id]={sets:lv.sets,reps:lv.reps,weight:lv.weight};savePrefs(prefs);renderExercises();}
 function chg(id,key,delta){hap('light');const p=loadPrefs();const e=currentProgramExercises.find(x=>x.id===id);const v=p[id]||{sets:e.sets,reps:e.reps,weight:e.weight};const min=isCardio(e)?(e.unit==='мин'?1:5):1;v[key]=Math.max(key==='weight'?0:min,v[key]+delta);p[id]=v;savePrefs(p);renderExercises();}
-
 function finish(){
-  hap('success');
-  const prefs=loadPrefs();const history=loadHistory();const today=new Date().toISOString().slice(0,10);
+  hap('success');const prefs=loadPrefs();const history=loadHistory();const today=new Date().toISOString().slice(0,10);
   const idx=history.findIndex(h=>h.date===today);const session={date:today,exercises:{},program:selectedProgram};
   currentProgramExercises.forEach(e=>{session.exercises[e.id]=prefs[e.id]||{sets:e.sets,reps:e.reps,weight:e.weight};});
   if(idx>=0)history[idx]=session;else history.push(session);saveHistory(history);
@@ -657,103 +546,247 @@ function finish(){
 }
 function sendResult(){hap('success');logDay();tg.sendData('workout_completed');}
 
-const tri=[[100,20],[30,150],[170,150]];
-const phases=[{name:'Вдох',dur:4000},{name:'Пауза',dur:7000},{name:'Выдох',dur:8000}];
+// ===== ДЫХАНИЕ С 3 МЕТОДИКАМИ =====
+const breathMethods = [
+  {id:'triangle',name:'Расслабление',pattern:'4-7-8',desc:'Вдох 4 · Пауза 7 · Выдох 8',phases:[{name:'Вдох',dur:4000},{name:'Пауза',dur:7000},{name:'Выдох',dur:8000}],shape:'triangle',points:[[100,30],[170,150],[30,150]]},
+  {id:'box',name:'Фокус (Navy SEALs)',pattern:'4-4-4-4',desc:'Вдох · Задержка · Выдох · Задержка',phases:[{name:'Вдох',dur:4000},{name:'Задержка',dur:4000},{name:'Выдох',dur:4000},{name:'Задержка',dur:4000}],shape:'box',points:[[40,40],[160,40],[160,160],[40,160]]},
+  {id:'energy',name:'Энергия',pattern:'2-2-2',desc:'Быстрый цикл для бодрости',phases:[{name:'Вдох',dur:2000},{name:'Пауза',dur:2000},{name:'Выдох',dur:2000}],shape:'triangle',points:[[100,30],[170,150],[30,150]]}
+];
+let currentBreathMethod = 'triangle';
 let breathTimer=null;
-function startBreath(){hap('medium');if(breathTimer)clearTimeout(breathTimer);const ball=document.getElementById('ball'),lab=document.getElementById('breathLabel'),cnt=document.getElementById('breathCount');let side=0;function runSide(){const a=tri[side],b=tri[(side+1)%3],ph=phases[side];lab.textContent=ph.name;const t0=performance.now();function frame(now){let t=(now-t0)/ph.dur;if(t>1)t=1;ball.setAttribute('cx',a[0]+(b[0]-a[0])*t);ball.setAttribute('cy',a[1]+(b[1]-a[1])*t);cnt.textContent=Math.ceil((ph.dur-(now-t0))/1000)+' с';if(t<1)requestAnimationFrame(frame);else{side=(side+1)%3;breathTimer=setTimeout(runSide,0);}}requestAnimationFrame(frame);}runSide();}
 
-function getLog(){try{return JSON.parse(localStorage.getItem('fit_log')||'{}')}catch(e){return{}}}
-function setLog(l){localStorage.setItem('fit_log',JSON.stringify(l))}
-function logDay(){const l=getLog();const d=new Date().toISOString().slice(0,10);l[d]=(l[d]||0)+1;setLog(l);}
-function ring(cx,cy,r,pct,color){const c=2*Math.PI*r;return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="12"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-pct)}" transform="rotate(-90 ${cx} ${cy})"/>`;}
+function initBreath(){
+  const container = document.getElementById('breathMethods');
+  container.innerHTML = breathMethods.map(m => `<div class="breath-method ${currentBreathMethod===m.id?'active':''}" onclick="setBreathMethod('${m.id}')"><div class="bm-name">${m.name}</div><div class="bm-pattern">${m.pattern}</div></div>`).join('');
+  drawBreathShape();
+}
+function setBreathMethod(id){currentBreathMethod=id;initBreath();hap('light');if(breathTimer){clearTimeout(breathTimer);breathTimer=null;document.getElementById('breathLabel').textContent='Готов';document.getElementById('breathCount').textContent='0:00';}}
+function drawBreathShape(){
+  const method = breathMethods.find(m=>m.id===currentBreathMethod);
+  const svg = document.getElementById('breathSvg');
+  if(method.shape==='triangle'){
+    svg.innerHTML=`<polygon points="100,30 170,150 30,150" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="3"/><circle id="ball" r="14" cx="100" cy="30" fill="#e10600"/>`;
+  } else {
+    svg.innerHTML=`<rect x="40" y="40" width="120" height="120" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="3" rx="8"/><circle id="ball" r="14" cx="40" cy="40" fill="#e10600"/>`;
+  }
+}
+function startBreath(){
+  hap('medium');if(breathTimer)clearTimeout(breathTimer);
+  const method = breathMethods.find(m=>m.id===currentBreathMethod);
+  const ball=document.getElementById('ball'),lab=document.getElementById('breathLabel'),cnt=document.getElementById('breathCount');
+  const pts = method.points;
+  let phaseIdx=0;
+  function runPhase(){
+    const phase = method.phases[phaseIdx];
+    const from = pts[phaseIdx % pts.length];
+    const to = pts[(phaseIdx+1) % pts.length];
+    lab.textContent = phase.name;
+    const t0 = performance.now();
+    function frame(now){
+      let t = (now-t0)/phase.dur;
+      if(t>1)t=1;
+      // Плавное движение по прямой между точками
+      const x = from[0] + (to[0]-from[0])*t;
+      const y = from[1] + (to[1]-from[1])*t;
+      ball.setAttribute('cx', x);
+      ball.setAttribute('cy', y);
+      const remaining = Math.ceil((phase.dur-(now-t0))/1000);
+      cnt.textContent = phase.name + ' · ' + remaining + 'с';
+      if(t<1)requestAnimationFrame(frame);
+      else{phaseIdx=(phaseIdx+1)%method.phases.length;breathTimer=setTimeout(runPhase,50);}
+    }
+    requestAnimationFrame(frame);
+  }
+  runPhase();
+}
 
-// ===== ПИТАНИЕ =====
-let currentMenu = null;
+// ===== ПИТАНИЕ: НЕДЕЛЯ + ВОДА =====
+let weekMenu = null;
+let selectedDayIndex = 0;
 
-function regenerateMenu(){
-  currentMenu = {
-    breakfast: recipes.breakfast[Math.floor(Math.random()*recipes.breakfast.length)],
-    lunch: recipes.lunch[Math.floor(Math.random()*recipes.lunch.length)],
-    snack: recipes.snack[Math.floor(Math.random()*recipes.snack.length)],
-    dinner: recipes.dinner[Math.floor(Math.random()*recipes.dinner.length)]
-  };
-  localStorage.setItem('fit_menu', JSON.stringify({date: new Date().toISOString().slice(0,10), menu: currentMenu}));
+function getWeekDates(){
+  const dates = [];
+  const today = new Date();
+  const dayOfWeek = today.getDay(); // 0=вс
+  const monday = new Date(today);
+  monday.setDate(today.getDate() - ((dayOfWeek + 6) % 7));
+  const dayNames = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+  for(let i=0;i<7;i++){
+    const d = new Date(monday);
+    d.setDate(monday.getDate()+i);
+    dates.push({date:d.toISOString().slice(0,10),name:dayNames[i],day:d.getDate(),month:d.getMonth()+1,isToday:d.toISOString().slice(0,10)===today.toISOString().slice(0,10)});
+  }
+  return dates;
+}
+
+function filterRecipesByPrefs(recipeList){
+  const profile = getProfile();
+  if(!profile || !profile.preferences || profile.preferences.length===0) return recipeList;
+  const prefs = profile.preferences;
+  const allergies = (profile.allergies||'').toLowerCase();
+  return recipeList.filter(r => {
+    const name = r.name.toLowerCase();
+    const ingredients = r.ingredients.map(i=>i.name.toLowerCase()).join(' ');
+    const text = name + ' ' + ingredients;
+    if(prefs.includes('vegetarian') && (text.includes('кури') || text.includes('говядин') || text.includes('рыб') || text.includes('лосос') || text.includes('треск'))) return false;
+    if(prefs.includes('no-pork') && text.includes('свин')) return false;
+    if(prefs.includes('no-fish') && (text.includes('рыб') || text.includes('лосос') || text.includes('треск'))) return false;
+    if(prefs.includes('no-dairy') && (text.includes('молоко') || text.includes('творог') || text.includes('сыр') || text.includes('сметан') || text.includes('йогурт'))) return false;
+    if(prefs.includes('no-gluten') && (text.includes('хлеб') || text.includes('макарон') || text.includes('овсян'))) return false;
+    if(allergies){
+      const allergyList = allergies.split(',').map(a=>a.trim().toLowerCase());
+      for(const a of allergyList){if(a && text.includes(a)) return false;}
+    }
+    return true;
+  });
+}
+
+function regenerateWeek(){
+  weekMenu = [];
+  const dates = getWeekDates();
+  dates.forEach(d => {
+    const b = filterRecipesByPrefs(recipes.breakfast);
+    const l = filterRecipesByPrefs(recipes.lunch);
+    const s = filterRecipesByPrefs(recipes.snack);
+    const dn = filterRecipesByPrefs(recipes.dinner);
+    weekMenu.push({
+      date: d.date,
+      breakfast: b[Math.floor(Math.random()*b.length)] || recipes.breakfast[0],
+      lunch: l[Math.floor(Math.random()*l.length)] || recipes.lunch[0],
+      snack: s[Math.floor(Math.random()*s.length)] || recipes.snack[0],
+      dinner: dn[Math.floor(Math.random()*dn.length)] || recipes.dinner[0]
+    });
+  });
+  // Найти сегодняшний день
+  const todayStr = new Date().toISOString().slice(0,10);
+  selectedDayIndex = weekMenu.findIndex(m=>m.date===todayStr);
+  if(selectedDayIndex<0) selectedDayIndex=0;
+  localStorage.setItem('fit_week_menu', JSON.stringify({generated:new Date().toISOString().slice(0,10),menu:weekMenu}));
+  renderWeekDays();
   renderMeals();
   hap('success');
 }
 
-function loadMenu(){
-  const saved = localStorage.getItem('fit_menu');
+function loadWeekMenu(){
+  const saved = localStorage.getItem('fit_week_menu');
   if(saved){
     const data = JSON.parse(saved);
-    if(data.date === new Date().toISOString().slice(0,10)){currentMenu = data.menu;return;}
+    if(data.generated === new Date().toISOString().slice(0,10)){
+      weekMenu = data.menu;
+      const todayStr = new Date().toISOString().slice(0,10);
+      selectedDayIndex = weekMenu.findIndex(m=>m.date===todayStr);
+      if(selectedDayIndex<0) selectedDayIndex=0;
+      renderWeekDays();
+      return;
+    }
   }
-  regenerateMenu();
+  regenerateWeek();
 }
+
+function renderWeekDays(){
+  const dates = getWeekDates();
+  document.getElementById('weekDays').innerHTML = dates.map((d,i) => `<div class="day-chip ${i===selectedDayIndex?'active':''}" onclick="selectDay(${i})"><div class="dn">${d.name}</div><div class="dd">${d.day}</div></div>`).join('');
+}
+function selectDay(i){selectedDayIndex=i;renderWeekDays();renderMeals();hap('light');}
 
 function scaleRecipe(recipe, targetKcal){
   const factor = targetKcal / recipe.kcal;
-  return {name: recipe.name, kcal: Math.round(recipe.kcal * factor), protein: Math.round(recipe.protein * factor), fat: Math.round(recipe.fat * factor), carbs: Math.round(recipe.carbs * factor), ingredients: recipe.ingredients.map(ing => ({...ing, amount: Math.round(ing.amount * factor * 10) / 10}))};
+  return {name:recipe.name,kcal:Math.round(recipe.kcal*factor),protein:Math.round(recipe.protein*factor),fat:Math.round(recipe.fat*factor),carbs:Math.round(recipe.carbs*factor),steps:recipe.steps||[],ingredients:recipe.ingredients.map(ing=>({...ing,amount:Math.round(ing.amount*factor*10)/10}))};
 }
 
 function renderMeals(){
-  if(!currentMenu) loadMenu();
+  if(!weekMenu) loadWeekMenu();
+  const dayMenu = weekMenu[selectedDayIndex];
+  if(!dayMenu) return;
   const dailyKcal = calcDailyCalories();
-  const mealTargets = {breakfast: Math.round(dailyKcal * 0.27), lunch: Math.round(dailyKcal * 0.38), snack: Math.round(dailyKcal * 0.12), dinner: Math.round(dailyKcal * 0.23)};
-  const mealNames = {breakfast: 'Завтрак', lunch: 'Обед', snack: 'Перекус', dinner: 'Ужин'};
-  const mealIcons = {breakfast: '🌅', lunch: '☀️', snack: '🍎', dinner: '🌙'};
+  const mealTargets = {breakfast:Math.round(dailyKcal*0.27),lunch:Math.round(dailyKcal*0.38),snack:Math.round(dailyKcal*0.12),dinner:Math.round(dailyKcal*0.23)};
+  const mealNames = {breakfast:'Завтрак',lunch:'Обед',snack:'Перекус',dinner:'Ужин'};
+  const mealIcons = {breakfast:'🌅',lunch:'☀️',snack:'🍎',dinner:'🌙'};
   const container = document.getElementById('mealsContainer');
-  container.innerHTML = Object.keys(currentMenu).map(mealKey => {
-    const scaled = scaleRecipe(currentMenu[mealKey], mealTargets[mealKey]);
+  container.innerHTML = Object.keys(dayMenu).map(mealKey => {
+    const scaled = scaleRecipe(dayMenu[mealKey], mealTargets[mealKey]);
+    const stepsHtml = scaled.steps && scaled.steps.length ? `<div class="recipe-toggle" onclick="toggleSteps(this)">👨‍🍳 Как приготовить</div><div class="recipe-steps hidden">${scaled.steps.map((s,i)=>`<div class="recipe-step"><div class="step-num">${i+1}</div><div class="step-text">${s}</div></div>`).join('')}</div>` : '';
     const ingredientsHtml = scaled.ingredients.map(ing => {
-      const amountStr = ing.amount % 1 === 0 ? ing.amount : ing.amount.toFixed(1);
-      return `<div class="ingredient"><div class="ingredient-info"><div class="ingredient-name">${ing.name}</div><div class="ingredient-amount">${amountStr} ${ing.unit}</div></div><div class="ingredient-actions"><button class="btn small pyaterochka" onclick="openStore('pyaterochka','${ing.search}')">🛒 5ка</button><button class="btn small magnit" onclick="openStore('magnit','${ing.search}')">🛒 Магнит</button></div></div>`;
+      const amountStr = ing.amount%1===0?ing.amount:ing.amount.toFixed(1);
+      return `<div class="ingredient"><div class="ingredient-info"><div class="ingredient-name">${ing.name}</div><div class="ingredient-amount">${amountStr} ${ing.unit}</div></div><div class="ingredient-actions"><button class="btn small pyaterochka" onclick="openStore('sbermarket','${ing.search}')">🛒 Доставка</button></div></div>`;
     }).join('');
-    return `<div class="meal-card"><div class="meal-header"><div class="meal-name">${mealIcons[mealKey]} ${mealNames[mealKey]}</div><div class="meal-kcal">${scaled.kcal} ккал</div></div><div style="font-size:14px;color:#f5f5f7;margin-bottom:10px;font-weight:500">${scaled.name}</div><div class="meal-macros"><span><span class="dot p"></span>Б ${scaled.protein}г</span><span><span class="dot f"></span>Ж ${scaled.fat}г</span><span><span class="dot c"></span>У ${scaled.carbs}г</span></div>${ingredientsHtml}</div>`;
+    return `<div class="meal-card"><div class="meal-header"><div class="meal-name">${mealIcons[mealKey]} ${mealNames[mealKey]}</div><div class="meal-kcal">${scaled.kcal} ккал</div></div><div class="meal-dish">${scaled.name}</div><div class="meal-macros"><span><span class="dot p"></span>Б ${scaled.protein}г</span><span><span class="dot f"></span>Ж ${scaled.fat}г</span><span><span class="dot c"></span>У ${scaled.carbs}г</span></div>${stepsHtml}${ingredientsHtml}</div>`;
   }).join('');
 }
+function toggleSteps(el){const steps=el.nextElementSibling;steps.classList.toggle('hidden');el.textContent=steps.classList.contains('hidden')?'👨‍🍳 Как приготовить':'👨‍🍳 Скрыть шаги';}
 
 function openStore(store, query){
   hap('light');
   const encoded = encodeURIComponent(query);
-  let url = store === 'pyaterochka' ? `https://5ka.ru/search?query=${encoded}` : `https://magnit.ru/search?q=${encoded}`;
+  // Используем СберМаркет — работает стабильно и показывает товары из разных магазинов
+  const url = `https://sbermarket.ru/search?query=${encoded}`;
   window.open(url, '_blank');
 }
 
+// ===== ВОДА =====
+function getTodayWater(){
+  const log = getWaterLog();
+  const today = new Date().toISOString().slice(0,10);
+  return log[today] || 0;
+}
+function addWater(amount){
+  const log = getWaterLog();
+  const today = new Date().toISOString().slice(0,10);
+  log[today] = (log[today]||0) + amount;
+  saveWaterLog(log);
+  updateWaterUI();
+  hap('light');
+}
+function resetWater(){
+  const log = getWaterLog();
+  const today = new Date().toISOString().slice(0,10);
+  log[today] = 0;
+  saveWaterLog(log);
+  updateWaterUI();
+  hap('light');
+}
+function updateWaterUI(){
+  const current = getTodayWater();
+  const goal = calcWaterGoal();
+  const pct = Math.min(100, Math.round(current/goal*100));
+  document.getElementById('waterCurrent').textContent = current;
+  document.getElementById('waterGoal').textContent = goal;
+  document.getElementById('waterBarFill').style.width = pct+'%';
+}
+
 function copyShoppingList(){
-  if(!currentMenu) loadMenu();
+  if(!weekMenu) loadWeekMenu();
   const dailyKcal = calcDailyCalories();
-  const mealTargets = {breakfast: Math.round(dailyKcal * 0.27), lunch: Math.round(dailyKcal * 0.38), snack: Math.round(dailyKcal * 0.12), dinner: Math.round(dailyKcal * 0.23)};
+  const mealTargets = {breakfast:Math.round(dailyKcal*0.27),lunch:Math.round(dailyKcal*0.38),snack:Math.round(dailyKcal*0.12),dinner:Math.round(dailyKcal*0.23)};
   const categories = {};
-  Object.keys(currentMenu).forEach(mealKey => {
-    const scaled = scaleRecipe(currentMenu[mealKey], mealTargets[mealKey]);
-    scaled.ingredients.forEach(ing => {
-      if(!categories[ing.category]) categories[ing.category] = [];
-      categories[ing.category].push(ing);
+  weekMenu.forEach(day => {
+    Object.keys(day).forEach(mealKey => {
+      if(mealKey==='date') return;
+      const scaled = scaleRecipe(day[mealKey], mealTargets[mealKey]);
+      scaled.ingredients.forEach(ing => {
+        if(!categories[ing.category]) categories[ing.category] = {};
+        if(!categories[ing.category][ing.name]) categories[ing.category][ing.name] = {amount:0,unit:ing.unit};
+        categories[ing.category][ing.name].amount += ing.amount;
+      });
     });
   });
-  let text = '🛒 СПИСОК ПОКУПОК\n';
-  text += `📅 На ${new Date().toLocaleDateString('ru-RU')}\n`;
+  let text = '🛒 СПИСОК ПОКУПОК НА НЕДЕЛЮ\n';
+  text += `📅 ${getWeekDates()[0].day}.${getWeekDates()[0].month} — ${getWeekDates()[6].day}.${getWeekDates()[6].month}\n`;
   text += `🔥 Норма: ${dailyKcal} ккал/день\n\n`;
   Object.keys(categories).forEach(cat => {
     text += `${cat}:\n`;
-    categories[cat].forEach(ing => {
-      const amountStr = ing.amount % 1 === 0 ? ing.amount : ing.amount.toFixed(1);
-      text += `• ${ing.name} — ${amountStr} ${ing.unit}\n`;
+    Object.keys(categories[cat]).forEach(name => {
+      const ing = categories[cat][name];
+      const amountStr = ing.amount%1===0?ing.amount:ing.amount.toFixed(0);
+      text += `• ${name} — ${amountStr} ${ing.unit}\n`;
     });
     text += '\n';
   });
-  if(navigator.clipboard && navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(() => showToast()).catch(() => fallbackCopy(text));}
+  if(navigator.clipboard && navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>showToast()).catch(()=>fallbackCopy(text));}
   else{fallbackCopy(text);}
 }
-
-function fallbackCopy(text){
-  const textarea = document.createElement('textarea');textarea.value = text;textarea.style.position = 'fixed';textarea.style.opacity = '0';document.body.appendChild(textarea);textarea.select();
-  try{document.execCommand('copy');showToast();}catch(e){alert('Не удалось скопировать. Скопируй вручную.');}
-  document.body.removeChild(textarea);
-}
-
-function showToast(){const toast = document.getElementById('copyToast');toast.classList.add('show');setTimeout(() => toast.classList.remove('show'), 2000);}
+function fallbackCopy(text){const textarea=document.createElement('textarea');textarea.value=text;textarea.style.position='fixed';textarea.style.opacity='0';document.body.appendChild(textarea);textarea.select();try{document.execCommand('copy');showToast();}catch(e){alert('Не удалось скопировать');}document.body.removeChild(textarea);}
+function showToast(){const toast=document.getElementById('copyToast');toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2000);}
 
 function drawNutrition(){
   const calories=calcDailyCalories();const macros=calcMacros();
@@ -761,89 +794,56 @@ function drawNutrition(){
   document.getElementById('proteinGrams').textContent=macros.protein+'г';
   document.getElementById('fatGrams').textContent=macros.fat+'г';
   document.getElementById('carbsGrams').textContent=macros.carbs+'г';
-  loadMenu();renderMeals();
+  updateWaterUI();
+  loadWeekMenu();
+  renderMeals();
 }
 
 // ===== ТРЕНЕРЫ =====
 function updateTrainerUI(){
-  const sub = getSubscription();
-  const aiCard = document.getElementById('aiTrainerCard');
-  const humanCard = document.getElementById('humanTrainerCard');
-  const aiBtn = document.getElementById('aiSubscribeBtn');
-  const humanBtn = document.getElementById('humanSubscribeBtn');
-  
-  if(sub.ai){
-    aiCard.querySelector('.trainer-price').textContent = '✓ Активна до ' + new Date(sub.aiUntil).toLocaleDateString('ru-RU');
-    aiBtn.textContent = '✓ Подписка активна';
-    aiBtn.classList.add('locked');
-    aiBtn.onclick = null;
-    if(!aiCard.querySelector('.trainer-badge')){
-      const badge = document.createElement('div');
-      badge.className = 'trainer-badge';
-      badge.textContent = 'АКТИВНА';
-      aiCard.appendChild(badge);
+  const sub=getSubscription();
+  ['ai','human'].forEach(type=>{
+    const card=document.getElementById(type+'TrainerCard');
+    const btn=document.getElementById(type+'SubscribeBtn');
+    if(sub[type]){
+      card.querySelector('.trainer-price').textContent='✓ Активна до '+new Date(sub[type+'Until']).toLocaleDateString('ru-RU');
+      btn.textContent='✓ Подписка активна';btn.classList.add('locked');btn.onclick=null;
+      if(!card.querySelector('.trainer-badge')){const badge=document.createElement('div');badge.className='trainer-badge';badge.textContent='АКТИВНА';card.appendChild(badge);}
     }
-  }
-  
-  if(sub.human){
-    humanCard.querySelector('.trainer-price').textContent = '✓ Активна до ' + new Date(sub.humanUntil).toLocaleDateString('ru-RU');
-    humanBtn.textContent = '✓ Подписка активна';
-    humanBtn.classList.add('locked');
-    humanBtn.onclick = null;
-    if(!humanCard.querySelector('.trainer-badge')){
-      const badge = document.createElement('div');
-      badge.className = 'trainer-badge';
-      badge.textContent = 'АКТИВНА';
-      humanCard.appendChild(badge);
-    }
-  }
+  });
 }
-
 function subscribeTrainer(type){
-  const sub = getSubscription();
+  const sub=getSubscription();
   if(sub[type]){alert('Подписка уже активна');return;}
-  
-  // Имитация оплаты (в реальности здесь будет Telegram Payments)
-  const confirmed = confirm(`Оформить подписку на ${type === 'ai' ? 'ИИ-тренера (299 ₽/мес)' : 'Живого тренера (4 990 ₽/мес)'}?\n\nВ демо-режиме подписка активируется бесплатно на 30 дней.`);
-  
+  const confirmed=confirm(`Оформить подписку на ${type==='ai'?'ИИ-тренера (299 ₽/мес)':'Живого тренера (4 990 ₽/мес)'}?\n\nДемо: бесплатно на 30 дней.`);
   if(confirmed){
-    const until = new Date();
-    until.setDate(until.getDate() + 30);
-    sub[type] = true;
-    sub[type + 'Until'] = until.toISOString();
-    saveSubscription(sub);
-    updateTrainerUI();
-    renderPrograms();
-    hap('success');
-    alert(`✓ Подписка активирована!\nДействует до ${until.toLocaleDateString('ru-RU')}`);
+    const until=new Date();until.setDate(until.getDate()+30);
+    sub[type]=true;sub[type+'Until']=until.toISOString();saveSubscription(sub);
+    updateTrainerUI();renderPrograms();hap('success');
+    alert(`✓ Подписка активна до ${until.toLocaleDateString('ru-RU')}`);
   }
 }
 
+function getLog(){try{return JSON.parse(localStorage.getItem('fit_log')||'{}')}catch(e){return{}}}
+function setLog(l){localStorage.setItem('fit_log',JSON.stringify(l))}
+function logDay(){const l=getLog();const d=new Date().toISOString().slice(0,10);l[d]=(l[d]||0)+1;setLog(l);}
+function ring(cx,cy,r,pct,color){const c=2*Math.PI*r;return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="12"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-pct)}" transform="rotate(-90 ${cx} ${cy})"/>`;}
 function drawStats(){
   const l=getLog();const days=Object.keys(l);const total=days.reduce((s,d)=>s+l[d],0);
-  document.getElementById('r1').textContent=days.length;
-  document.getElementById('r3').textContent=days.length;
+  document.getElementById('r1').textContent=days.length;document.getElementById('r3').textContent=days.length;
   const p1=Math.min(1,days.length/7),p3=Math.min(1,days.length/7);
-  const history=loadHistory();
-  let weekCalories=0;
-  const now=new Date();
-  for(let i=6;i>=0;i--){
-    const d=new Date(now);d.setDate(now.getDate()-i);
-    const k=d.toISOString().slice(0,10);
-    const session=history.find(h=>h.date===k);
-    if(session){allExercises.forEach(e=>{if(session.exercises[e.id])weekCalories+=calcCalories(e,session.exercises);});}
-  }
-  document.getElementById('r2').textContent=weekCalories;
-  const p2=Math.min(1,weekCalories/3000);
+  const history=loadHistory();let weekCalories=0;const now=new Date();
+  for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);const k=d.toISOString().slice(0,10);const session=history.find(h=>h.date===k);if(session){allExercises.forEach(e=>{if(session.exercises[e.id])weekCalories+=calcCalories(e,session.exercises);});}}
+  document.getElementById('r2').textContent=weekCalories;const p2=Math.min(1,weekCalories/3000);
   document.getElementById('ringsSvg').innerHTML=ring(90,90,70,p1,'#e10600')+ring(90,90,52,p2,'#30d158')+ring(90,90,34,p3,'#00c7ff');
   const svg=document.getElementById('chartSvg');let bars='';
   for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);const k=d.toISOString().slice(0,10);const v=l[k]||0;const h=Math.min(100,v*30);const x=10+(6-i)*42;bars+=`<rect x="${x}" y="${110-h}" width="30" height="${h}" rx="6" fill="${v?'#e10600':'rgba(255,255,255,.08)'}"/>`;bars+=`<text x="${x+15}" y="118" fill="#86868b" font-size="10" text-anchor="middle">${['вс','пн','вт','ср','чт','пт','сб'][d.getDay()]}</text>`;}
   svg.innerHTML=bars;
   const calBox=document.getElementById('caloriesList');
-  if(history.length===0){calBox.innerHTML='<div class="empty-history">Заверши первую тренировку — и здесь появятся калории.</div>';}
+  if(history.length===0){calBox.innerHTML='<div class="empty-history">Заверши первую тренировку.</div>';}
   else{const reversed=[...history].reverse().slice(0,10);calBox.innerHTML=reversed.map(h=>{const dateObj=new Date(h.date);const dateStr=dateObj.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});let dayCal=0;allExercises.forEach(e=>{if(h.exercises[e.id])dayCal+=calcCalories(e,h.exercises);});return `<div class="history-ex"><span class="n">${dateStr}</span><span class="v" style="color:#30d158;font-weight:700">${dayCal} ккал</span></div>`;}).join('');}
   const histBox=document.getElementById('historyList');
-  if(history.length===0){histBox.innerHTML='<div class="empty-history">Пока нет завершённых тренировок.</div>';return;}
+  if(history.length===0){histBox.innerHTML='<div class="empty-history">Пока нет тренировок.</div>';return;}
   const rev2=[...history].reverse().slice(0,10);
   histBox.innerHTML=rev2.map((h,idx)=>{const dateObj=new Date(h.date);const dateStr=dateObj.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});const exHtml=allExercises.filter(e=>h.exercises[e.id]).map(e=>{const v=h.exercises[e.id];const unit=isCardio(e)?(e.unit||'сек'):(e.id==='pl'?'сек':'повт');return `<div class="history-ex"><span class="n">${e.name}</span><span class="v">${v.sets}×${v.reps} ${unit}${(!isCardio(e)&&v.weight)?', '+v.weight+' кг':''}</span></div>`;}).join('');return `<div class="history-card"><div class="history-date"><span>${dateStr}</span><span class="num">#${history.length-idx}</span></div>${exHtml}</div>`;}).join('');
 }
