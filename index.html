@@ -6,6 +6,10 @@
 <title>FitCoach</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="quotes.js"></script>
+<!-- MediaPipe Pose -->
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{background:#000;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;letter-spacing:-0.02em;min-height:100vh;padding-bottom:92px;overflow-x:hidden}
@@ -194,6 +198,31 @@ h1{font-size:32px;font-weight:700;letter-spacing:-.03em;margin:26px 20px 6px}
 .home-program-stats{display:flex;gap:16px;font-size:12px;color:#86868b}
 .home-program-stats span{display:flex;align-items:center;gap:4px}
 .home-program-stats .dot{width:6px;height:6px;border-radius:50%;background:#30d158}
+
+/* Стили для вкладки "Техника" */
+.camera-container{position:relative;width:100%;max-width:500px;margin:0 auto;background:#000;border-radius:18px;overflow:hidden;border:2px solid rgba(255,255,255,.1)}
+.camera-container video{width:100%;height:auto;display:block}
+.camera-container canvas{position:absolute;top:0;left:0;width:100%;height:100%}
+.exercise-selector{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.exercise-option{background:rgba(28,28,30,0.85);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px;cursor:pointer;text-align:center;transition:all .2s}
+.exercise-option:active{transform:scale(0.95)}
+.exercise-option.selected{border-color:#e10600;background:rgba(225,6,0,0.15)}
+.exercise-option .icon{font-size:32px;margin-bottom:6px}
+.exercise-option .name{font-size:14px;font-weight:600;color:#f5f5f7}
+.angle-display{background:rgba(0,0,0,0.6);border-radius:14px;padding:16px;margin-top:14px}
+.angle-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.angle-row:last-child{border-bottom:none}
+.angle-name{font-size:14px;color:#86868b}
+.angle-value{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.angle-value.good{color:#30d158}
+.angle-value.warn{color:#ffcc00}
+.angle-value.bad{color:#ff3b30}
+.feedback-box{background:rgba(225,6,0,0.1);border:1px solid rgba(225,6,0,0.3);border-radius:14px;padding:16px;margin-top:14px}
+.feedback-title{font-size:16px;font-weight:700;color:#e10600;margin-bottom:8px}
+.feedback-text{font-size:14px;color:#f5f5f7;line-height:1.5}
+.score-circle{width:120px;height:120px;border-radius:50%;border:8px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;margin:20px auto;position:relative}
+.score-value{font-size:36px;font-weight:700;color:#f5f5f7}
+.score-label{font-size:12px;color:#86868b;text-align:center;margin-top:8px}
 </style>
 </head>
 <body>
@@ -256,6 +285,45 @@ h1{font-size:32px;font-weight:700;letter-spacing:-.03em;margin:26px 20px 6px}
     <button class="btn ghost" onclick="backToHomePrograms()" style="margin-bottom:14px">← Назад к программам</button>
     <div class="card"><div id="homeExList"></div></div>
     <button class="btn green" onclick="finishHome()">Завершить тренировку</button>
+  </div>
+</div>
+
+<div id="tab-technique" class="tab">
+  <h1>Техника</h1><p class="subtitle">AI-анализ выполнения упражнений</p>
+  <div class="section">
+    <div class="card">
+      <h2>Выбери упражнение</h2>
+      <div class="exercise-selector" id="exerciseSelector"></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="camera-container">
+      <video id="cameraVideo" autoplay playsinline></video>
+      <canvas id="poseCanvas"></canvas>
+    </div>
+    <button class="btn" id="startCameraBtn" onclick="startCamera()">📷 Включить камеру</button>
+    <button class="btn ghost" id="stopCameraBtn" onclick="stopCamera()" style="display:none">⏹ Остановить камеру</button>
+  </div>
+  <div id="angleDisplay" class="section hidden">
+    <div class="card">
+      <h2>Углы суставов</h2>
+      <div id="angleRows"></div>
+    </div>
+  </div>
+  <div id="feedbackBox" class="section hidden">
+    <div class="feedback-box">
+      <div class="feedback-title">💡 Рекомендации</div>
+      <div class="feedback-text" id="feedbackText"></div>
+    </div>
+  </div>
+  <div id="scoreBox" class="section hidden">
+    <div class="card" style="text-align:center">
+      <h2>Оценка техники</h2>
+      <div class="score-circle">
+        <div class="score-value" id="scoreValue">0%</div>
+      </div>
+      <div class="score-label" id="scoreLabel">Начни выполнение упражнения</div>
+    </div>
   </div>
 </div>
 
@@ -359,6 +427,7 @@ h1{font-size:32px;font-weight:700;letter-spacing:-.03em;margin:26px 20px 6px}
 <div class="nav">
   <button class="nav-btn active" onclick="switchTab('workout',this)"><span class="nav-icon">◉</span><span>Тренировка</span></button>
   <button class="nav-btn" onclick="switchTab('home',this)"><span class="nav-icon">🏠</span><span>Дома</span></button>
+  <button class="nav-btn" onclick="switchTab('technique',this)"><span class="nav-icon">📷</span><span>Техника</span></button>
   <button class="nav-btn" onclick="switchTab('breath',this)"><span class="nav-icon">○</span><span>Дыхание</span></button>
   <button class="nav-btn" onclick="switchTab('nutrition',this)"><span class="nav-icon">🍎</span><span>Питание</span></button>
   <button class="nav-btn" onclick="switchTab('trainers',this)"><span class="nav-icon">👤</span><span>Тренеры</span></button>
@@ -381,6 +450,7 @@ function switchTab(id,b){
   if(id==='trainers')updateTrainerUI();
   if(id==='breath')initBreath();
   if(id==='home')renderHomePrograms();
+  if(id==='technique')initTechnique();
 }
 
 const IMG='https://exercise-dataset.com/images/flat/';
@@ -590,7 +660,6 @@ function finish(){
 }
 function sendResult(){hap('success');logDay();tg.sendData('workout_completed');}
 
-// ===== ДОМА =====
 function renderHomePrograms(){
   document.getElementById('homeProgramList').innerHTML=homePrograms.map(p=>`
     <div class="home-program-card ${selectedHomeProgram===p.id?'selected':''}" onclick="selectHomeProgram('${p.id}')">
@@ -650,7 +719,6 @@ function finishHome(){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
-// ===== ДЫХАНИЕ =====
 const breathMethods=[
   {id:'triangle',name:'Расслабление',pattern:'4-7-8',desc:'Вдох 4 · Пауза 7 · Выдох 8',phases:[{name:'Вдох',dur:4000},{name:'Пауза',dur:7000},{name:'Выдох',dur:8000}],shape:'triangle',points:[[100,30],[170,150],[30,150]]},
   {id:'box',name:'Фокус (Navy SEALs)',pattern:'4-4-4-4',desc:'Вдох · Задержка · Выдох · Задержка',phases:[{name:'Вдох',dur:4000},{name:'Задержка',dur:4000},{name:'Выдох',dur:4000},{name:'Задержка',dur:4000}],shape:'box',points:[[40,40],[160,40],[160,160],[40,160]]},
@@ -705,7 +773,6 @@ function startBreath(){
   runPhase();
 }
 
-// ===== ПИТАНИЕ =====
 let weekMenu=null;
 let selectedDayIndex=0;
 
@@ -832,14 +899,11 @@ function renderMeals(){
 
 function toggleSteps(el){const steps=el.nextElementSibling;steps.classList.toggle('hidden');el.textContent=steps.classList.contains('hidden')?'👨‍🍳 Как приготовить':'👨‍🍳 Скрыть шаги';}
 
-// ===== ДОСТАВКА =====
 function openDelivery(){
   hap('light');
-  // Просто открываем сайт доставки без поиска конкретного продукта
   window.open('https://sbermarket.ru','_blank');
 }
 
-// ===== ИЗОТОНИКИ =====
 function renderIsotonics(){
   if(!weekMenu)return;
   const dayMenu=weekMenu[selectedDayIndex];
@@ -887,7 +951,6 @@ function renderIsotonics(){
   `;
 }
 
-// ===== ВОДА =====
 function getTodayWater(){
   const log=getWaterLog();
   const today=new Date().toISOString().slice(0,10);
@@ -984,10 +1047,8 @@ function drawNutrition(){
   }
 }
 
-// ===== ТРЕНЕРЫ =====
 function updateTrainerUI(){
   const sub=getSubscription();
-  // Стандартные программы (бывший ai)
   const stdCard=document.getElementById('standardTrainerCard');
   const stdBtn=document.getElementById('standardSubscribeBtn');
   if(stdCard&&stdBtn){
@@ -998,7 +1059,6 @@ function updateTrainerUI(){
       if(!stdCard.querySelector('.trainer-badge')){const badge=document.createElement('div');badge.className='trainer-badge';badge.textContent='АКТИВНА';stdCard.appendChild(badge);}
     }
   }
-  // Персональный тренер (бывший human)
   const persCard=document.getElementById('personalTrainerCard');
   const persBtn=document.getElementById('personalSubscribeBtn');
   if(persCard&&persBtn){
@@ -1051,6 +1111,219 @@ function drawStats(){
   if(history.length===0){if(histBox)histBox.innerHTML='<div class="empty-history">Пока нет тренировок.</div>';return;}
   const rev2=[...history].reverse().slice(0,10);
   if(histBox)histBox.innerHTML=rev2.map((h,idx)=>{const dateObj=new Date(h.date);const dateStr=dateObj.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});const exHtml=allExercises.filter(e=>h.exercises[e.id]).map(e=>{const v=h.exercises[e.id];const unit=isCardio(e)?(e.unit||'сек'):(e.id==='pl'?'сек':'повт');return `<div class="history-ex"><span class="n">${e.name}</span><span class="v">${v.sets}×${v.reps} ${unit}${(!isCardio(e)&&v.weight)?', '+v.weight+' кг':''}</span></div>`;}).join('');return `<div class="history-card"><div class="history-date"><span>${dateStr}</span><span class="num">#${history.length-idx}</span></div>${exHtml}</div>`;}).join('');
+}
+
+// ===== АНАЛИЗ ТЕХНИКИ =====
+let pose=null;
+let camera=null;
+let selectedTechniqueExercise=null;
+let angleHistory=[];
+
+const techniqueExercises=[
+  {id:'sq',name:'Приседания',icon:'🏋️'},
+  {id:'pu',name:'Отжимания',icon:'💪'},
+  {id:'pl',name:'Планка',icon:'🧘'},
+  {id:'lu',name:'Выпады',icon:'🦵'},
+  {id:'cr',name:'Скручивания',icon:'🔥'}
+];
+
+function initTechnique(){
+  const selector=document.getElementById('exerciseSelector');
+  if(!selector)return;
+  selector.innerHTML=techniqueExercises.map(ex=>`
+    <div class="exercise-option ${selectedTechniqueExercise===ex.id?'selected':''}" onclick="selectTechniqueExercise('${ex.id}')">
+      <div class="icon">${ex.icon}</div>
+      <div class="name">${ex.name}</div>
+    </div>
+  `).join('');
+}
+
+function selectTechniqueExercise(id){
+  selectedTechniqueExercise=id;
+  initTechnique();
+  hap('light');
+}
+
+function startCamera(){
+  const video=document.getElementById('cameraVideo');
+  const canvas=document.getElementById('poseCanvas');
+  const ctx=canvas.getContext('2d');
+  
+  navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}})
+    .then(stream=>{
+      video.srcObject=stream;
+      video.play();
+      document.getElementById('startCameraBtn').style.display='none';
+      document.getElementById('stopCameraBtn').style.display='block';
+      
+      pose=new Pose({
+        locateFile:(file)=>`https://cdn.jsdelivr.net/npm/@mediapipe/pose/${file}`
+      });
+      
+      pose.setOptions({
+        modelComplexity:1,
+        smoothLandmarks:true,
+        enableSegmentation:false,
+        minDetectionConfidence:0.5,
+        minTrackingConfidence:0.5
+      });
+      
+      pose.onResults(results=>{
+        canvas.width=video.videoWidth;
+        canvas.height=video.videoHeight;
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        
+        if(results.poseLandmarks){
+          drawConnectors(ctx,results.poseLandmarks,POSE_CONNECTIONS,{color:'#e10600',lineWidth:3});
+          drawLandmarks(ctx,results.poseLandmarks,{color:'#30d158',lineWidth:2,radius:4});
+          analyzePose(results.poseLandmarks);
+        }
+      });
+      
+      camera=new Camera(video,{
+        onFrame:async()=>{
+          await pose.send({image:video});
+        },
+        width:640,
+        height:480
+      });
+      camera.start();
+    })
+    .catch(err=>{
+      alert('Не удалось получить доступ к камере: '+err.message);
+    });
+}
+
+function stopCamera(){
+  if(camera){camera.stop();camera=null;}
+  if(pose){pose.close();pose=null;}
+  const video=document.getElementById('cameraVideo');
+  if(video.srcObject){
+    video.srcObject.getTracks().forEach(track=>track.stop());
+    video.srcObject=null;
+  }
+  document.getElementById('startCameraBtn').style.display='block';
+  document.getElementById('stopCameraBtn').style.display='none';
+  document.getElementById('angleDisplay').classList.add('hidden');
+  document.getElementById('feedbackBox').classList.add('hidden');
+  document.getElementById('scoreBox').classList.add('hidden');
+}
+
+function calculateAngle(point1,point2,point3){
+  const radians=Math.atan2(point3.y-point2.y,point3.x-point2.x)-Math.atan2(point1.y-point2.y,point1.x-point2.x);
+  let angle=Math.abs(radians*180.0/Math.PI);
+  if(angle>180.0)angle=360-angle;
+  return angle;
+}
+
+function analyzePose(landmarks){
+  if(!selectedTechniqueExercise)return;
+  
+  const leftShoulder=landmarks[11];
+  const rightShoulder=landmarks[12];
+  const leftElbow=landmarks[13];
+  const rightElbow=landmarks[14];
+  const leftHip=landmarks[23];
+  const rightHip=landmarks[24];
+  const leftKnee=landmarks[25];
+  const rightKnee=landmarks[26];
+  const leftAnkle=landmarks[27];
+  const rightAnkle=landmarks[28];
+  
+  const angles={};
+  
+  if(selectedTechniqueExercise==='sq'){
+    angles['Угол колена (левый)']=calculateAngle(leftHip,leftKnee,leftAnkle);
+    angles['Угол колена (правый)']=calculateAngle(rightHip,rightKnee,rightAnkle);
+    angles['Угол спины']=calculateAngle(leftShoulder,leftHip,leftKnee);
+  }else if(selectedTechniqueExercise==='pu'){
+    angles['Угол локтя (левый)']=calculateAngle(leftShoulder,leftElbow,{x:(leftShoulder.x+leftHip.x)/2,y:(leftShoulder.y+leftHip.y)/2});
+    angles['Угол локтя (правый)']=calculateAngle(rightShoulder,rightElbow,{x:(rightShoulder.x+rightHip.x)/2,y:(rightShoulder.y+rightHip.y)/2});
+    angles['Угол тела']=calculateAngle(leftShoulder,leftHip,leftAnkle);
+  }else if(selectedTechniqueExercise==='pl'){
+    angles['Угол спины']=calculateAngle(leftShoulder,leftHip,leftKnee);
+    angles['Угол тела']=calculateAngle(leftShoulder,leftHip,leftAnkle);
+  }else if(selectedTechniqueExercise==='lu'){
+    angles['Угол колена (передняя нога)']=calculateAngle(leftHip,leftKnee,leftAnkle);
+    angles['Угол бедра']=calculateAngle(leftShoulder,leftHip,leftKnee);
+  }else if(selectedTechniqueExercise==='cr'){
+    angles['Угол корпуса']=calculateAngle(leftShoulder,leftHip,{x:leftHip.x,y:leftHip.y-0.3});
+  }
+  
+  displayAngles(angles);
+  checkTechnique(angles);
+}
+
+function displayAngles(angles){
+  const container=document.getElementById('angleRows');
+  if(!container)return;
+  
+  document.getElementById('angleDisplay').classList.remove('hidden');
+  
+  container.innerHTML=Object.entries(angles).map(([name,value])=>{
+    const target=getTargetAngle(name);
+    const diff=Math.abs(value-target);
+    let className='good';
+    if(diff>20)className='bad';
+    else if(diff>10)className='warn';
+    return `<div class="angle-row"><div class="angle-name">${name}</div><div class="angle-value ${className}">${Math.round(value)}°</div></div>`;
+  }).join('');
+}
+
+function getTargetAngle(angleName){
+  const targets={
+    'Угол колена (левый)':90,
+    'Угол колена (правый)':90,
+    'Угол спины':45,
+    'Угол локтя (левый)':90,
+    'Угол локтя (правый)':90,
+    'Угол тела':180,
+    'Угол бедра':90,
+    'Угол корпуса':30
+  };
+  return targets[angleName]||90;
+}
+
+function checkTechnique(angles){
+  const feedback=[];
+  let score=100;
+  
+  Object.entries(angles).forEach(([name,value])=>{
+    const target=getTargetAngle(name);
+    const diff=Math.abs(value-target);
+    if(diff>20){
+      score-=30;
+      if(name.includes('колен'))feedback.push('⚠️ Глубина приседа недостаточна — опусти таз ниже');
+      else if(name.includes('спин'))feedback.push('⚠️ Спина слишком прямая/круглая — держи нейтральное положение');
+      else if(name.includes('лок'))feedback.push('⚠️ Локти согнуты недостаточно — опусти грудь ближе к полу');
+      else if(name.includes('корпус'))feedback.push('⚠️ Подними корпус выше — работай прессом');
+    }else if(diff>10){
+      score-=10;
+    }
+  });
+  
+  score=Math.max(0,Math.min(100,score));
+  
+  const feedbackBox=document.getElementById('feedbackBox');
+  const feedbackText=document.getElementById('feedbackText');
+  const scoreBox=document.getElementById('scoreBox');
+  const scoreValue=document.getElementById('scoreValue');
+  const scoreLabel=document.getElementById('scoreLabel');
+  
+  if(feedback.length>0){
+    feedbackBox.classList.remove('hidden');
+    feedbackText.innerHTML=feedback.join('<br>');
+  }else{
+    feedbackBox.classList.add('hidden');
+  }
+  
+  scoreBox.classList.remove('hidden');
+  scoreValue.textContent=Math.round(score)+'%';
+  
+  if(score>=90)scoreLabel.textContent='🔥 Отличная техника!';
+  else if(score>=70)scoreLabel.textContent='👍 Хорошо, но есть куда расти';
+  else if(score>=50)scoreLabel.textContent='⚠️ Средне — исправь ошибки';
+  else scoreLabel.textContent='❌ Нужно поработать над техникой';
 }
 
 checkProfile();
