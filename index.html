@@ -6,7 +6,6 @@
 <title>FitCoach</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="quotes.js"></script>
-<!-- MediaPipe Pose -->
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
@@ -30,6 +29,7 @@ h1{font-size:32px;font-weight:700;letter-spacing:-.03em;margin:26px 20px 6px}
 .btn.water{background:#00c7ff;color:#000;font-weight:700}
 .btn.locked{background:rgba(255,255,255,.1);color:#86868b;cursor:not-allowed}
 .btn.delivery{background:#30d158;color:#000;font-weight:700}
+.btn.technique{background:linear-gradient(135deg,#00c7ff,#0088cc);color:#fff;font-weight:700;margin-top:10px}
 .ex{border-bottom:1px solid rgba(255,255,255,.07);padding:18px 0}.ex:last-child{border-bottom:none}
 .ex-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
 .ex-name{font-size:19px;font-weight:600}.ex-tag{font-size:11px;color:#e10600;font-weight:700;letter-spacing:.08em}
@@ -160,7 +160,6 @@ h1{font-size:32px;font-weight:700;letter-spacing:-.03em;margin:26px 20px 6px}
 .ingredient-info{flex:1}
 .ingredient-name{font-size:14px;color:#f5f5f7;font-weight:500}
 .ingredient-amount{font-size:12px;color:#86868b;margin-top:2px}
-.ingredient-actions{display:flex;gap:4px;flex-shrink:0}
 .copy-toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:#30d158;color:#000;padding:12px 24px;border-radius:12px;font-weight:600;font-size:14px;z-index:300;opacity:0;transition:opacity .3s;pointer-events:none}
 .copy-toast.show{opacity:1}
 .breath-methods{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none}
@@ -199,30 +198,34 @@ h1{font-size:32px;font-weight:700;letter-spacing:-.03em;margin:26px 20px 6px}
 .home-program-stats span{display:flex;align-items:center;gap:4px}
 .home-program-stats .dot{width:6px;height:6px;border-radius:50%;background:#30d158}
 
-/* Стили для вкладки "Техника" */
-.camera-container{position:relative;width:100%;max-width:500px;margin:0 auto;background:#000;border-radius:18px;overflow:hidden;border:2px solid rgba(255,255,255,.1)}
-.camera-container video{width:100%;height:auto;display:block}
-.camera-container canvas{position:absolute;top:0;left:0;width:100%;height:100%}
-.exercise-selector{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
-.exercise-option{background:rgba(28,28,30,0.85);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px;cursor:pointer;text-align:center;transition:all .2s}
-.exercise-option:active{transform:scale(0.95)}
-.exercise-option.selected{border-color:#e10600;background:rgba(225,6,0,0.15)}
-.exercise-option .icon{font-size:32px;margin-bottom:6px}
-.exercise-option .name{font-size:14px;font-weight:600;color:#f5f5f7}
-.angle-display{background:rgba(0,0,0,0.6);border-radius:14px;padding:16px;margin-top:14px}
-.angle-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}
-.angle-row:last-child{border-bottom:none}
-.angle-name{font-size:14px;color:#86868b}
-.angle-value{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
-.angle-value.good{color:#30d158}
-.angle-value.warn{color:#ffcc00}
-.angle-value.bad{color:#ff3b30}
-.feedback-box{background:rgba(225,6,0,0.1);border:1px solid rgba(225,6,0,0.3);border-radius:14px;padding:16px;margin-top:14px}
-.feedback-title{font-size:16px;font-weight:700;color:#e10600;margin-bottom:8px}
-.feedback-text{font-size:14px;color:#f5f5f7;line-height:1.5}
-.score-circle{width:120px;height:120px;border-radius:50%;border:8px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;margin:20px auto;position:relative}
-.score-value{font-size:36px;font-weight:700;color:#f5f5f7}
-.score-label{font-size:12px;color:#86868b;text-align:center;margin-top:8px}
+/* ===== FULLSCREEN CAMERA OVERLAY ===== */
+.camera-overlay{position:fixed;inset:0;background:#000;z-index:1000;display:none}
+.camera-overlay.active{display:block}
+.camera-overlay video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.camera-overlay canvas{position:absolute;inset:0;width:100%;height:100%;transform:scaleX(-1)}
+.cam-close{position:absolute;top:20px;right:20px;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,0.6);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.2);color:#fff;font-size:22px;cursor:pointer;z-index:1010;display:flex;align-items:center;justify-content:center}
+.cam-close:active{background:rgba(225,6,0,0.8)}
+.cam-exercise-name{position:absolute;top:20px;left:20px;background:rgba(0,0,0,0.6);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:10px 16px;z-index:1010}
+.cam-exercise-name .name{font-size:16px;font-weight:700;color:#fff}
+.cam-exercise-name .hint{font-size:11px;color:#86868b;margin-top:2px}
+.cam-score{position:absolute;top:20px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.6);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.15);border-radius:14px;padding:8px 20px;z-index:1010;text-align:center}
+.cam-score .value{font-size:28px;font-weight:700;color:#fff}
+.cam-score .label{font-size:10px;color:#86868b;text-transform:uppercase;letter-spacing:.06em}
+.cam-angles{position:absolute;bottom:20px;left:20px;right:20px;background:rgba(0,0,0,0.7);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:14px;z-index:1010;max-height:40vh;overflow-y:auto}
+.cam-angles-title{font-size:11px;color:#86868b;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;font-weight:600}
+.cam-angle-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.06)}
+.cam-angle-row:last-child{border-bottom:none}
+.cam-angle-name{font-size:13px;color:#f5f5f7}
+.cam-angle-value{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.cam-angle-value.good{color:#30d158}
+.cam-angle-value.warn{color:#ffcc00}
+.cam-angle-value.bad{color:#ff3b30}
+.cam-feedback{position:absolute;bottom:calc(40vh + 30px);left:20px;right:20px;background:rgba(225,6,0,0.85);backdrop-filter:blur(12px);border-radius:14px;padding:12px 16px;z-index:1010;display:none}
+.cam-feedback.show{display:block}
+.cam-feedback-text{font-size:14px;color:#fff;font-weight:600;line-height:1.4}
+.cam-loading{position:absolute;inset:0;background:rgba(0,0,0,0.8);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1009;color:#fff}
+.cam-loading .spinner{width:48px;height:48px;border:3px solid rgba(255,255,255,0.1);border-top-color:#e10600;border-radius:50%;animation:spin 1s linear infinite;margin-bottom:16px}
+.cam-loading .text{font-size:16px;font-weight:600}
 </style>
 </head>
 <body>
@@ -285,45 +288,6 @@ h1{font-size:32px;font-weight:700;letter-spacing:-.03em;margin:26px 20px 6px}
     <button class="btn ghost" onclick="backToHomePrograms()" style="margin-bottom:14px">← Назад к программам</button>
     <div class="card"><div id="homeExList"></div></div>
     <button class="btn green" onclick="finishHome()">Завершить тренировку</button>
-  </div>
-</div>
-
-<div id="tab-technique" class="tab">
-  <h1>Техника</h1><p class="subtitle">AI-анализ выполнения упражнений</p>
-  <div class="section">
-    <div class="card">
-      <h2>Выбери упражнение</h2>
-      <div class="exercise-selector" id="exerciseSelector"></div>
-    </div>
-  </div>
-  <div class="section">
-    <div class="camera-container">
-      <video id="cameraVideo" autoplay playsinline></video>
-      <canvas id="poseCanvas"></canvas>
-    </div>
-    <button class="btn" id="startCameraBtn" onclick="startCamera()">📷 Включить камеру</button>
-    <button class="btn ghost" id="stopCameraBtn" onclick="stopCamera()" style="display:none">⏹ Остановить камеру</button>
-  </div>
-  <div id="angleDisplay" class="section hidden">
-    <div class="card">
-      <h2>Углы суставов</h2>
-      <div id="angleRows"></div>
-    </div>
-  </div>
-  <div id="feedbackBox" class="section hidden">
-    <div class="feedback-box">
-      <div class="feedback-title">💡 Рекомендации</div>
-      <div class="feedback-text" id="feedbackText"></div>
-    </div>
-  </div>
-  <div id="scoreBox" class="section hidden">
-    <div class="card" style="text-align:center">
-      <h2>Оценка техники</h2>
-      <div class="score-circle">
-        <div class="score-value" id="scoreValue">0%</div>
-      </div>
-      <div class="score-label" id="scoreLabel">Начни выполнение упражнения</div>
-    </div>
   </div>
 </div>
 
@@ -427,11 +391,36 @@ h1{font-size:32px;font-weight:700;letter-spacing:-.03em;margin:26px 20px 6px}
 <div class="nav">
   <button class="nav-btn active" onclick="switchTab('workout',this)"><span class="nav-icon">◉</span><span>Тренировка</span></button>
   <button class="nav-btn" onclick="switchTab('home',this)"><span class="nav-icon">🏠</span><span>Дома</span></button>
-  <button class="nav-btn" onclick="switchTab('technique',this)"><span class="nav-icon">📷</span><span>Техника</span></button>
   <button class="nav-btn" onclick="switchTab('breath',this)"><span class="nav-icon">○</span><span>Дыхание</span></button>
   <button class="nav-btn" onclick="switchTab('nutrition',this)"><span class="nav-icon">🍎</span><span>Питание</span></button>
   <button class="nav-btn" onclick="switchTab('trainers',this)"><span class="nav-icon">👤</span><span>Тренеры</span></button>
   <button class="nav-btn" onclick="switchTab('stats',this)"><span class="nav-icon">▤</span><span>Прогресс</span></button>
+</div>
+
+<!-- FULLSCREEN CAMERA OVERLAY -->
+<div class="camera-overlay" id="cameraOverlay">
+  <video id="camVideo" autoplay playsinline muted></video>
+  <canvas id="camCanvas"></canvas>
+  <div class="cam-loading" id="camLoading">
+    <div class="spinner"></div>
+    <div class="text">Загрузка AI-модели...</div>
+  </div>
+  <button class="cam-close" onclick="stopTechniqueCamera()">✕</button>
+  <div class="cam-exercise-name">
+    <div class="name" id="camExName">Приседания</div>
+    <div class="hint">Встань боком к камере</div>
+  </div>
+  <div class="cam-score">
+    <div class="value" id="camScoreValue">—</div>
+    <div class="label">Техника</div>
+  </div>
+  <div class="cam-feedback" id="camFeedback">
+    <div class="cam-feedback-text" id="camFeedbackText"></div>
+  </div>
+  <div class="cam-angles" id="camAngles">
+    <div class="cam-angles-title">Углы суставов</div>
+    <div id="camAngleRows"></div>
+  </div>
 </div>
 
 <div class="copy-toast" id="copyToast">✓ Скопировано</div>
@@ -450,7 +439,6 @@ function switchTab(id,b){
   if(id==='trainers')updateTrainerUI();
   if(id==='breath')initBreath();
   if(id==='home')renderHomePrograms();
-  if(id==='technique')initTechnique();
 }
 
 const IMG='https://exercise-dataset.com/images/flat/';
@@ -630,7 +618,10 @@ function renderExercises(){
     let steppers;
     if(isCardio(e)){const step=e.unit==='мин'?1:5;steppers=`<div class="steppers two"><div class="stp"><div class="k">Раунды</div><div class="v">${v.sets}</div><div class="r"><button onclick="chg('${e.id}','sets',-1)">−</button><button onclick="chg('${e.id}','sets',1)">+</button></div></div><div class="stp"><div class="k">${e.unit==='мин'?'Минут':'Секунд'}</div><div class="v">${v.reps}</div><div class="r"><button onclick="chg('${e.id}','reps',${-step})">−</button><button onclick="chg('${e.id}','reps',${step})">+</button></div></div></div>`;}
     else{steppers=`<div class="steppers"><div class="stp"><div class="k">Подходы</div><div class="v">${v.sets}</div><div class="r"><button onclick="chg('${e.id}','sets',-1)">−</button><button onclick="chg('${e.id}','sets',1)">+</button></div></div><div class="stp"><div class="k">${unit==='сек'?'Секунд':'Повторы'}</div><div class="v">${v.reps}</div><div class="r"><button onclick="chg('${e.id}','reps',${unit==='сек'?15:-15})">−</button><button onclick="chg('${e.id}','reps',${unit==='сек'?15:1})">+</button></div></div><div class="stp"><div class="k">Вес, кг</div><div class="v">${v.weight}</div><div class="r"><button onclick="chg('${e.id}','weight',-2.5)">−</button><button onclick="chg('${e.id}','weight',2.5)">+</button></div></div></div>`;}
-    return `<div class="ex"><div class="ex-head"><div class="ex-name">${e.name}</div><div class="ex-tag">${e.tag}</div></div>${lastInfo}${visualHtml(e)}${steppers}${last?`<button class="btn ghost" onclick="loadLast('${e.id}')">↺ Загрузить прошлое</button>`:''}</div>`;
+    return `<div class="ex"><div class="ex-head"><div class="ex-name">${e.name}</div><div class="ex-tag">${e.tag}</div></div>${lastInfo}${visualHtml(e)}${steppers}
+      <button class="btn technique" onclick="openTechnique('${e.id}','${e.name}')">📷 Проверить технику</button>
+      ${last?`<button class="btn ghost" onclick="loadLast('${e.id}')">↺ Загрузить прошлое</button>`:''}
+    </div>`;
   }).join('');
 }
 function getRecommendation(){
@@ -702,7 +693,10 @@ function renderHomeExercises(){
     let steppers;
     if(isCardio(e)){const step=e.unit==='мин'?1:5;steppers=`<div class="steppers two"><div class="stp"><div class="k">Раунды</div><div class="v">${v.sets}</div><div class="r"><button onclick="chgHome('${e.id}','sets',-1)">−</button><button onclick="chgHome('${e.id}','sets',1)">+</button></div></div><div class="stp"><div class="k">${e.unit==='мин'?'Минут':'Секунд'}</div><div class="v">${v.reps}</div><div class="r"><button onclick="chgHome('${e.id}','reps',${-step})">−</button><button onclick="chgHome('${e.id}','reps',${step})">+</button></div></div></div>`;}
     else{steppers=`<div class="steppers"><div class="stp"><div class="k">Подходы</div><div class="v">${v.sets}</div><div class="r"><button onclick="chgHome('${e.id}','sets',-1)">−</button><button onclick="chgHome('${e.id}','sets',1)">+</button></div></div><div class="stp"><div class="k">${unit==='сек'?'Секунд':'Повторы'}</div><div class="v">${v.reps}</div><div class="r"><button onclick="chgHome('${e.id}','reps',${unit==='сек'?15:-15})">−</button><button onclick="chgHome('${e.id}','reps',${unit==='сек'?15:1})">+</button></div></div></div>`;}
-    return `<div class="ex"><div class="ex-head"><div class="ex-name">${e.name}</div><div class="ex-tag">${e.tag}</div></div>${lastInfo}${visualHtml(e)}${steppers}${last?`<button class="btn ghost" onclick="loadLastHome('${e.id}')">↺ Загрузить прошлое</button>`:''}</div>`;
+    return `<div class="ex"><div class="ex-head"><div class="ex-name">${e.name}</div><div class="ex-tag">${e.tag}</div></div>${lastInfo}${visualHtml(e)}${steppers}
+      <button class="btn technique" onclick="openTechnique('${e.id}','${e.name}')">📷 Проверить технику</button>
+      ${last?`<button class="btn ghost" onclick="loadLastHome('${e.id}')">↺ Загрузить прошлое</button>`:''}
+    </div>`;
   }).join('');
 }
 function chgHome(id,key,delta){hap('light');const p=loadPrefs();const e=currentHomeExercises.find(x=>x.id===id);const v=p[id]||{sets:e.sets,reps:e.reps,weight:e.weight};const min=isCardio(e)?(e.unit==='мин'?1:5):1;v[key]=Math.max(key==='weight'?0:min,v[key]+delta);p[id]=v;savePrefs(p);renderHomeExercises();}
@@ -1113,217 +1107,204 @@ function drawStats(){
   if(histBox)histBox.innerHTML=rev2.map((h,idx)=>{const dateObj=new Date(h.date);const dateStr=dateObj.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});const exHtml=allExercises.filter(e=>h.exercises[e.id]).map(e=>{const v=h.exercises[e.id];const unit=isCardio(e)?(e.unit||'сек'):(e.id==='pl'?'сек':'повт');return `<div class="history-ex"><span class="n">${e.name}</span><span class="v">${v.sets}×${v.reps} ${unit}${(!isCardio(e)&&v.weight)?', '+v.weight+' кг':''}</span></div>`;}).join('');return `<div class="history-card"><div class="history-date"><span>${dateStr}</span><span class="num">#${history.length-idx}</span></div>${exHtml}</div>`;}).join('');
 }
 
-// ===== АНАЛИЗ ТЕХНИКИ =====
-let pose=null;
-let camera=null;
-let selectedTechniqueExercise=null;
+// ===== AI АНАЛИЗ ТЕХНИКИ (FULLSCREEN, ФРОНТАЛЬНАЯ КАМЕРА) =====
+let poseModel=null;
+let cameraStream=null;
+let currentTechniqueExercise=null;
 let angleHistory=[];
+let scoreHistory=[];
 
-const techniqueExercises=[
-  {id:'sq',name:'Приседания',icon:'🏋️'},
-  {id:'pu',name:'Отжимания',icon:'💪'},
-  {id:'pl',name:'Планка',icon:'🧘'},
-  {id:'lu',name:'Выпады',icon:'🦵'},
-  {id:'cr',name:'Скручивания',icon:'🔥'}
-];
+const techniqueExercises={
+  sq:{name:'Приседания',hint:'Встань боком к камере, ноги на ширине плеч'},
+  pu:{name:'Отжимания',hint:'Встань боком, руки на ширине плеч'},
+  pl:{name:'Планка',hint:'Встань боком, упор на предплечья'},
+  lu:{name:'Выпады',hint:'Встань боком, одна нога впереди'},
+  cr:{name:'Скручивания',hint:'Ляг на спину, колени согнуты'}
+};
 
-function initTechnique(){
-  const selector=document.getElementById('exerciseSelector');
-  if(!selector)return;
-  selector.innerHTML=techniqueExercises.map(ex=>`
-    <div class="exercise-option ${selectedTechniqueExercise===ex.id?'selected':''}" onclick="selectTechniqueExercise('${ex.id}')">
-      <div class="icon">${ex.icon}</div>
-      <div class="name">${ex.name}</div>
-    </div>
-  `).join('');
+function openTechnique(id,name){
+  currentTechniqueExercise=id;
+  const overlay=document.getElementById('cameraOverlay');
+  const exName=document.getElementById('camExName');
+  const hint=overlay.querySelector('.cam-exercise-name .hint');
+  exName.textContent=name;
+  hint.textContent=techniqueExercises[id]?.hint||'Встань так, чтобы было видно всё тело';
+  overlay.classList.add('active');
+  document.getElementById('camLoading').style.display='flex';
+  document.getElementById('camFeedback').classList.remove('show');
+  document.getElementById('camScoreValue').textContent='—';
+  angleHistory=[];
+  scoreHistory=[];
+  startTechniqueCamera();
 }
 
-function selectTechniqueExercise(id){
-  selectedTechniqueExercise=id;
-  initTechnique();
-  hap('light');
-}
-
-function startCamera(){
-  const video=document.getElementById('cameraVideo');
-  const canvas=document.getElementById('poseCanvas');
+async function startTechniqueCamera(){
+  const video=document.getElementById('camVideo');
+  const canvas=document.getElementById('camCanvas');
   const ctx=canvas.getContext('2d');
   
-  navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}})
-    .then(stream=>{
-      video.srcObject=stream;
-      video.play();
-      document.getElementById('startCameraBtn').style.display='none';
-      document.getElementById('stopCameraBtn').style.display='block';
-      
-      pose=new Pose({
-        locateFile:(file)=>`https://cdn.jsdelivr.net/npm/@mediapipe/pose/${file}`
-      });
-      
-      pose.setOptions({
-        modelComplexity:1,
-        smoothLandmarks:true,
-        enableSegmentation:false,
-        minDetectionConfidence:0.5,
-        minTrackingConfidence:0.5
-      });
-      
-      pose.onResults(results=>{
-        canvas.width=video.videoWidth;
-        canvas.height=video.videoHeight;
-        ctx.clearRect(0,0,canvas.width,canvas.height);
-        
-        if(results.poseLandmarks){
-          drawConnectors(ctx,results.poseLandmarks,POSE_CONNECTIONS,{color:'#e10600',lineWidth:3});
-          drawLandmarks(ctx,results.poseLandmarks,{color:'#30d158',lineWidth:2,radius:4});
-          analyzePose(results.poseLandmarks);
-        }
-      });
-      
-      camera=new Camera(video,{
-        onFrame:async()=>{
-          await pose.send({image:video});
-        },
-        width:640,
-        height:480
-      });
-      camera.start();
-    })
-    .catch(err=>{
-      alert('Не удалось получить доступ к камере: '+err.message);
+  try{
+    // ФРОНТАЛЬНАЯ КАМЕРА (user) — видишь себя как в зеркале
+    const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:720}}});
+    cameraStream=stream;
+    video.srcObject=stream;
+    await video.play();
+    
+    canvas.width=video.videoWidth||1280;
+    canvas.height=video.videoHeight||720;
+    
+    poseModel=new Pose({
+      locateFile:(file)=>`https://cdn.jsdelivr.net/npm/@mediapipe/pose/${file}`
     });
-}
-
-function stopCamera(){
-  if(camera){camera.stop();camera=null;}
-  if(pose){pose.close();pose=null;}
-  const video=document.getElementById('cameraVideo');
-  if(video.srcObject){
-    video.srcObject.getTracks().forEach(track=>track.stop());
-    video.srcObject=null;
+    
+    poseModel.setOptions({
+      modelComplexity:1,
+      smoothLandmarks:true,
+      enableSegmentation:false,
+      minDetectionConfidence:0.5,
+      minTrackingConfidence:0.5
+    });
+    
+    poseModel.onResults(results=>{
+      document.getElementById('camLoading').style.display='none';
+      canvas.width=video.videoWidth;
+      canvas.height=video.videoHeight;
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      
+      if(results.poseLandmarks){
+        drawConnectors(ctx,results.poseLandmarks,POSE_CONNECTIONS,{color:'#e10600',lineWidth:4});
+        drawLandmarks(ctx,results.poseLandmarks,{color:'#30d158',lineWidth:2,radius:5});
+        analyzeTechnique(results.poseLandmarks);
+      }
+    });
+    
+    async function processFrame(){
+      if(!cameraStream)return;
+      await poseModel.send({image:video});
+      requestAnimationFrame(processFrame);
+    }
+    processFrame();
+    
+  }catch(err){
+    document.getElementById('camLoading').style.display='none';
+    alert('Не удалось получить доступ к камере: '+err.message+'\n\nПопробуй открыть приложение через браузер Chrome.');
   }
-  document.getElementById('startCameraBtn').style.display='block';
-  document.getElementById('stopCameraBtn').style.display='none';
-  document.getElementById('angleDisplay').classList.add('hidden');
-  document.getElementById('feedbackBox').classList.add('hidden');
-  document.getElementById('scoreBox').classList.add('hidden');
 }
 
-function calculateAngle(point1,point2,point3){
-  const radians=Math.atan2(point3.y-point2.y,point3.x-point2.x)-Math.atan2(point1.y-point2.y,point1.x-point2.x);
+function stopTechniqueCamera(){
+  if(cameraStream){
+    cameraStream.getTracks().forEach(track=>track.stop());
+    cameraStream=null;
+  }
+  if(poseModel){
+    poseModel.close();
+    poseModel=null;
+  }
+  const video=document.getElementById('camVideo');
+  video.srcObject=null;
+  document.getElementById('cameraOverlay').classList.remove('active');
+  document.getElementById('camLoading').style.display='flex';
+}
+
+function calculateAngle(p1,p2,p3){
+  const radians=Math.atan2(p3.y-p2.y,p3.x-p2.x)-Math.atan2(p1.y-p2.y,p1.x-p2.x);
   let angle=Math.abs(radians*180.0/Math.PI);
   if(angle>180.0)angle=360-angle;
   return angle;
 }
 
-function analyzePose(landmarks){
-  if(!selectedTechniqueExercise)return;
+function analyzeTechnique(landmarks){
+  if(!currentTechniqueExercise)return;
   
-  const leftShoulder=landmarks[11];
-  const rightShoulder=landmarks[12];
-  const leftElbow=landmarks[13];
-  const rightElbow=landmarks[14];
-  const leftHip=landmarks[23];
-  const rightHip=landmarks[24];
-  const leftKnee=landmarks[25];
-  const rightKnee=landmarks[26];
-  const leftAnkle=landmarks[27];
-  const rightAnkle=landmarks[28];
+  const ls=landmarks[11],rs=landmarks[12];
+  const le=landmarks[13],re=landmarks[14];
+  const lh=landmarks[23],rh=landmarks[24];
+  const lk=landmarks[25],rk=landmarks[26];
+  const la=landmarks[27],ra=landmarks[28];
   
   const angles={};
   
-  if(selectedTechniqueExercise==='sq'){
-    angles['Угол колена (левый)']=calculateAngle(leftHip,leftKnee,leftAnkle);
-    angles['Угол колена (правый)']=calculateAngle(rightHip,rightKnee,rightAnkle);
-    angles['Угол спины']=calculateAngle(leftShoulder,leftHip,leftKnee);
-  }else if(selectedTechniqueExercise==='pu'){
-    angles['Угол локтя (левый)']=calculateAngle(leftShoulder,leftElbow,{x:(leftShoulder.x+leftHip.x)/2,y:(leftShoulder.y+leftHip.y)/2});
-    angles['Угол локтя (правый)']=calculateAngle(rightShoulder,rightElbow,{x:(rightShoulder.x+rightHip.x)/2,y:(rightShoulder.y+rightHip.y)/2});
-    angles['Угол тела']=calculateAngle(leftShoulder,leftHip,leftAnkle);
-  }else if(selectedTechniqueExercise==='pl'){
-    angles['Угол спины']=calculateAngle(leftShoulder,leftHip,leftKnee);
-    angles['Угол тела']=calculateAngle(leftShoulder,leftHip,leftAnkle);
-  }else if(selectedTechniqueExercise==='lu'){
-    angles['Угол колена (передняя нога)']=calculateAngle(leftHip,leftKnee,leftAnkle);
-    angles['Угол бедра']=calculateAngle(leftShoulder,leftHip,leftKnee);
-  }else if(selectedTechniqueExercise==='cr'){
-    angles['Угол корпуса']=calculateAngle(leftShoulder,leftHip,{x:leftHip.x,y:leftHip.y-0.3});
+  if(currentTechniqueExercise==='sq'){
+    angles['Колено левое']=calculateAngle(lh,lk,la);
+    angles['Колено правое']=calculateAngle(rh,rk,ra);
+    angles['Наклон корпуса']=calculateAngle(ls,lh,lk);
+  }else if(currentTechniqueExercise==='pu'){
+    angles['Локоть левый']=calculateAngle(ls,le,{x:(ls.x+lh.x)/2,y:(ls.y+lh.y)/2});
+    angles['Локоть правый']=calculateAngle(rs,re,{x:(rs.x+rh.x)/2,y:(rs.y+rh.y)/2});
+    angles['Корпус']=calculateAngle(ls,lh,la);
+  }else if(currentTechniqueExercise==='pl'){
+    angles['Спина']=calculateAngle(ls,lh,lk);
+    angles['Тело']=calculateAngle(ls,lh,la);
+  }else if(currentTechniqueExercise==='lu'){
+    angles['Колено передней ноги']=calculateAngle(lh,lk,la);
+    angles['Угол бедра']=calculateAngle(ls,lh,lk);
+  }else if(currentTechniqueExercise==='cr'){
+    angles['Корпус']=calculateAngle(ls,lh,{x:lh.x,y:lh.y-0.3});
   }
   
-  displayAngles(angles);
-  checkTechnique(angles);
+  displayTechniqueAngles(angles);
+  checkTechniqueQuality(angles);
 }
 
-function displayAngles(angles){
-  const container=document.getElementById('angleRows');
+function displayTechniqueAngles(angles){
+  const container=document.getElementById('camAngleRows');
   if(!container)return;
-  
-  document.getElementById('angleDisplay').classList.remove('hidden');
-  
   container.innerHTML=Object.entries(angles).map(([name,value])=>{
     const target=getTargetAngle(name);
     const diff=Math.abs(value-target);
-    let className='good';
-    if(diff>20)className='bad';
-    else if(diff>10)className='warn';
-    return `<div class="angle-row"><div class="angle-name">${name}</div><div class="angle-value ${className}">${Math.round(value)}°</div></div>`;
+    let cls='good';
+    if(diff>20)cls='bad';
+    else if(diff>10)cls='warn';
+    return `<div class="cam-angle-row"><div class="cam-angle-name">${name}</div><div class="cam-angle-value ${cls}">${Math.round(value)}°</div></div>`;
   }).join('');
 }
 
-function getTargetAngle(angleName){
-  const targets={
-    'Угол колена (левый)':90,
-    'Угол колена (правый)':90,
-    'Угол спины':45,
-    'Угол локтя (левый)':90,
-    'Угол локтя (правый)':90,
-    'Угол тела':180,
-    'Угол бедра':90,
-    'Угол корпуса':30
-  };
-  return targets[angleName]||90;
+function getTargetAngle(name){
+  const targets={'Колено левое':90,'Колено правое':90,'Наклон корпуса':45,'Локоть левый':90,'Локоть правый':90,'Корпус':180,'Спина':180,'Тело':180,'Колено передней ноги':90,'Угол бедра':90};
+  return targets[name]||90;
 }
 
-function checkTechnique(angles){
+function checkTechniqueQuality(angles){
   const feedback=[];
   let score=100;
+  let count=0;
   
   Object.entries(angles).forEach(([name,value])=>{
     const target=getTargetAngle(name);
     const diff=Math.abs(value-target);
-    if(diff>20){
-      score-=30;
-      if(name.includes('колен'))feedback.push('⚠️ Глубина приседа недостаточна — опусти таз ниже');
-      else if(name.includes('спин'))feedback.push('⚠️ Спина слишком прямая/круглая — держи нейтральное положение');
-      else if(name.includes('лок'))feedback.push('⚠️ Локти согнуты недостаточно — опусти грудь ближе к полу');
-      else if(name.includes('корпус'))feedback.push('⚠️ Подними корпус выше — работай прессом');
-    }else if(diff>10){
-      score-=10;
+    count++;
+    if(diff>25){
+      score-=25;
+      if(name.includes('Колен'))feedback.push('⚠️ Глубина недостаточна — опусти таз ниже');
+      else if(name.includes('Наклон')||name==='Спина')feedback.push('⚠️ Держи спину прямой, не округляй');
+      else if(name.includes('Локоть'))feedback.push('⚠️ Согни локти сильнее — опусти грудь к полу');
+      else if(name==='Корпус'&&currentTechniqueExercise==='cr')feedback.push('⚠️ Подними корпус выше — работай прессом');
+      else if(name==='Тело')feedback.push('⚠️ Держи тело прямым как струна');
+    }else if(diff>12){
+      score-=8;
     }
   });
   
   score=Math.max(0,Math.min(100,score));
+  scoreHistory.push(score);
+  if(scoreHistory.length>10)scoreHistory.shift();
+  const avgScore=Math.round(scoreHistory.reduce((a,b)=>a+b,0)/scoreHistory.length);
   
-  const feedbackBox=document.getElementById('feedbackBox');
-  const feedbackText=document.getElementById('feedbackText');
-  const scoreBox=document.getElementById('scoreBox');
-  const scoreValue=document.getElementById('scoreValue');
-  const scoreLabel=document.getElementById('scoreLabel');
+  const feedbackEl=document.getElementById('camFeedback');
+  const feedbackText=document.getElementById('camFeedbackText');
+  const scoreEl=document.getElementById('camScoreValue');
   
   if(feedback.length>0){
-    feedbackBox.classList.remove('hidden');
-    feedbackText.innerHTML=feedback.join('<br>');
+    feedbackEl.classList.add('show');
+    feedbackText.textContent=feedback[0];
   }else{
-    feedbackBox.classList.add('hidden');
+    feedbackEl.classList.remove('show');
   }
   
-  scoreBox.classList.remove('hidden');
-  scoreValue.textContent=Math.round(score)+'%';
-  
-  if(score>=90)scoreLabel.textContent='🔥 Отличная техника!';
-  else if(score>=70)scoreLabel.textContent='👍 Хорошо, но есть куда расти';
-  else if(score>=50)scoreLabel.textContent='⚠️ Средне — исправь ошибки';
-  else scoreLabel.textContent='❌ Нужно поработать над техникой';
+  scoreEl.textContent=avgScore+'%';
+  if(avgScore>=85)scoreEl.style.color='#30d158';
+  else if(avgScore>=60)scoreEl.style.color='#ffcc00';
+  else scoreEl.style.color='#ff3b30';
 }
 
 checkProfile();
